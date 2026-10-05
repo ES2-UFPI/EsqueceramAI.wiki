@@ -2,9 +2,9 @@ Nesta página você encontra todos os tutoriais que ajudam no desenvolvimento do
 
 # Vídeos
 
-- [Preparando o ambiente de desenvolvimento](#), por NOME
-- [Comunicação com o servidor: fetch, JSON e CORS](#), por SEU NOME
-- [Persistência: localStorage e PostgreSQL](#), por NOME
+- [Preparando o ambiente de desenvolvimento](#), Cauã
+- [Comunicação com o servidor: fetch, JSON e CORS](#), por Arthur
+- [Persistência: localStorage e PostgreSQL](#), por Samara
 
 # Páginas
 
