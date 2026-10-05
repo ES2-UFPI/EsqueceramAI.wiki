@@ -2,9 +2,10 @@ Nesta página você encontra todos os tutoriais que ajudam no desenvolvimento do
 
 # Vídeos
 
-- [Preparando o ambiente de desenvolvimento](#), por Cauã
-- [Comunicação com o servidor: fetch, JSON e CORS](#), por Arthur
-- [Persistência: localStorage e PostgreSQL](#), por Samara
+- [Preparando o ambiente de desenvolvimento](#), por Cauã,
+- [Hello world: formulário em HTML/JS que chama uma rota Flask.](#), por Arthur,
+- [Comunicação com o servidor: fetch, JSON e CORS](#), por Samara,
+- [Persistência: localStorage e PostgreSQL](#), por ???
 
 # Páginas
 
