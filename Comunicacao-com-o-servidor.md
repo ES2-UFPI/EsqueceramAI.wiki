@@ -218,4 +218,4 @@ A resposta é `400` com `{"erro": "nome e local são obrigatórios"}`, que é a 
 
 ## Próximos passos
 
-Este mesmo padrão (GET para listar, POST com JSON para criar) será usado nas rotas reais do projeto. A persistência no PostgreSQL substitui a lista em memória.
+Este mesmo padrão (GET para listar, POST com JSON para criar) será usado nas rotas reais do projeto. A persistência em um banco de dados será abordada em um tutorial futuro
