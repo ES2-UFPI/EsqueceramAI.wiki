@@ -25,7 +25,7 @@ tutorial-fetch/
     └── app.js
 ```
 
-## 1. Preparar o ambiente do back-end
+##  Preparar o ambiente do back-end
 
 Dentro da pasta `backend/`:
 
