@@ -42,7 +42,7 @@ pip install flask flask-cors
 
 O ambiente virtual isola as bibliotecas deste projeto. Quando ativo, aparece `(.venv)` no começo da linha do terminal.
 
-## 2. Criar a API (`backend/app.py`)
+##  Criar a API (`backend/app.py`)
 
 Comece **sem** o CORS, para ver o erro acontecer no passo 4.
 
@@ -79,7 +79,7 @@ Rode com `python app.py` e abra `http://localhost:5000/api/itens`. Deve aparecer
 - `GET /api/itens` devolve a lista em JSON.
 - `POST /api/itens` recebe `{"nome": ..., "local": ...}`, valida e cria o item. Responde **201** (criado) ou **400** (dados inválidos).
 
-## 3. Criar o front-end
+##  Criar o front-end
 
 **`frontend/index.html`**
 
@@ -162,7 +162,7 @@ Pontos importantes:
 - Usamos `textContent` (e não `innerHTML`) para evitar injeção de HTML malicioso.
 - A URL da API fica na constante `API`, para trocar facilmente no deploy.
 
-## 4. Servir o front-end e provocar o erro de CORS
+##  Servir o front-end e provocar o erro de CORS
 
 Com o Flask rodando, abra **outro terminal** dentro de `frontend/`:
 
@@ -174,7 +174,7 @@ Acesse **`http://localhost:5500`** (não abra o arquivo com duplo clique), apert
 
 **Por que acontece?** A página está na porta 5500 e a API na 5000, e portas diferentes são **origens diferentes**. Observe o terminal do Flask: ele registra `GET /api/itens 200`, ou seja, o servidor respondeu, mas o **navegador** bloqueou a leitura da resposta. O navegador só libera se o servidor informar, nos cabeçalhos, que aquela origem é permitida.
 
-## 5. Corrigir o CORS com flask-cors
+##  Corrigir o CORS com flask-cors
 
 No `app.py`, altere o começo:
 
@@ -192,7 +192,7 @@ Na aba **Network** do F12, repare que o POST com JSON é precedido por uma requi
 
 > ⚠️ Nunca use `CORS(app)` sem restrição em produção, pois isso permite que qualquer site acesse a API. Liste apenas as origens do front-end.
 
-## 6. Testar a validação (erro 400)
+##  Testar a validação (erro 400)
 
 No Console do navegador, com a página aberta:
 
