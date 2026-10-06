@@ -61,6 +61,7 @@ Exemplo: (.venv) C:\Users\cauam\Desktop\ESQUECERAM-AI> Isso indica que os próxi
 
 
 **FLASK:**
+
 O Flask é um framework web para Python utilizado para criar o backend da aplicação.
 
 Com o ambiente virtual ativado, instalamos o Flask utilizando: python -m pip install Flask
