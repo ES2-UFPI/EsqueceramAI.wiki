@@ -1,8 +1,13 @@
 Neste tutorial são apresentados os procedimentos realizados para configurar o ambiente de desenvolvimento, utilizando:
+
 _Python — linguagem utilizada no backend;_
+
 _venv — criação e isolamento do ambiente virtual Python;_
+
 _Flask — framework utilizado para desenvolvimento da aplicação web;_
+
 _PostgreSQL — sistema de gerenciamento do banco de dados;_
+
 _Git — sistema de controle de versão do projeto._
 
 **INSTALANDO GIT:** 
