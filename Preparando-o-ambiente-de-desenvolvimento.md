@@ -1,6 +1,7 @@
 📺 **Vídeo-aula:** [Preparando o Ambiente de Desenvolvimento: (Instalação do python, git, venv e flask)](https://youtu.be/AMYIp0WSLTA), por Cauã Martins
 
 [![Assista ao vídeo](https://img.youtube.com/vi/AMYIp0WSLTA/hqdefault.jpg)](https://youtu.be/AMYIp0WSLTA)
+
 Neste tutorial são apresentados os procedimentos realizados para configurar o ambiente de desenvolvimento, utilizando:
 
 _Python — linguagem utilizada no backend;_
