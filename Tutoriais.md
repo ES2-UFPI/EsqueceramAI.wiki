@@ -2,7 +2,7 @@ Nesta página você encontra todos os tutoriais que ajudam no desenvolvimento do
 
 # Vídeos
 
-- [Preparando o ambiente de desenvolvimento](#), por Cauã,
+- [Preparando o Ambiente de Desenvolvimento: (Instalação do python, git, venv e flask)](https://youtu.be/AMYIp0WSLTA), por Cauã Martins,
 - [Hello world: formulário em HTML/JS que chama uma rota Flask.](#), por Arthur,
 - [Comunicação com o servidor: fetch, JSON e CORS](#), por Samara,
 - [Firebase Storage: upload de foto.](#), por Kauan
