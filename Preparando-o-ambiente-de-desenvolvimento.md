@@ -24,6 +24,7 @@ O terminal deverá apresentar a versão instalada do Git, por exemplo: git versi
 
 **INSTALANDO PYTHON:**
 O Python será utilizado como linguagem de programação do backend da aplicação.
+
 [PYTHON PARA WINDOWS](https://www.python.org/downloads/windows/?utm_source=chatgpt.com)
 
 Após instalar o Python, é importante verificar se o interpretador está disponível no terminal: python --version
