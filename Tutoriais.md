@@ -5,7 +5,7 @@ Nesta página você encontra todos os tutoriais que ajudam no desenvolvimento do
 - [Preparando o Ambiente de Desenvolvimento: (Instalação do python, git, venv e flask)](https://youtu.be/AMYIp0WSLTA), por Cauã Martins,
 - [Persistência: PostgreSQL via SQLAlchemy e psycopg](https://www.youtube.com/watch?v=Hc5GjKaH3bA), por Arthur,
 - [Comunicação com o servidor: fetch, JSON e CORS](https://youtu.be/nLNDfwhWyEM), por Samara Feitosa,
-- [Firebase Storage: upload de foto.](#), por Kauan
+- [Firebase Storage: upload de foto.](https://youtu.be/d-jwQI0ee2I), por Kauan
 
 # Páginas
 
