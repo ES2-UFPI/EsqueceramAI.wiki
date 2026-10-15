@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/ES2-UFPI/EsqueceramAI/images/logo-dark.png">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/ES2-UFPI/EsqueceramAI/images/logo-esqueceram-ai-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/ES2-UFPI/EsqueceramAI/images/logo-esqueceram-ai-light.png">
     <img alt="EsqueceramAI" src="https://raw.githubusercontent.com/wiki/ES2-UFPI/EsqueceramAI/images/logo-esqueceram-ai-dark.png" width="420">     
   </picture>
