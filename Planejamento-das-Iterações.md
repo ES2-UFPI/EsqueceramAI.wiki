@@ -13,7 +13,7 @@
 |:--- |:--- |
 | Data de Início | 15/10/2026 |
 | Data de Término| 27/10/2026 |
-| Total de Pontos | ... |
+| Total de Pontos | 16 |
 | Duração | 13 dias |
 | Líder | [Arthur Rabelo](https://github.com/arthurabelo) |
 
