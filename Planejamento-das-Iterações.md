@@ -29,11 +29,10 @@
 | Desenvolvedor e Revisor|[Samara Feitosa](https://github.com/SamaraFS-tech) |
 
 ## História Planejada do Sprint
-| Backlog Item | Atividade | Issues | Pontos | Responsável| Finalizada |
-|:---|:---|:---|:--- |:---|:---|
-| Perdi um item | Implementar busca de item perdido através de descrição e/ou foto. | [#3](https://github.com/ES2-UFPI/EsqueceramAI/issues/3) | 8 | [A Definir] | <ul><li>[ ] </li></ul> |
-| Encontrei um item | Criar fluxo base para cadastro de itens encontrados no sistema (fotografias, características, ponto de coleta). | [#5](https://github.com/ES2-UFPI/EsqueceramAI/issues/5) | 5 | [A Definir] | <ul><li>[ ] </li></ul> |
-| Cadastrar Item encontrado | Implementar formulário para descrever aparência, local onde foi encontrado e carregar fotos do objeto. | [#7](https://github.com/ES2-UFPI/EsqueceramAI/issues/7) | 3 | [A Definir] | <ul><li>[ ] </li></ul> |
+| Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
+|:---|:---|:---|:---:|:---|:---:|
+| Perdi um item | Como usuário, preciso procurar meu item perdido através de descrição e/ou foto. | [#11](https://github.com/ES2-UFPI/EsqueceramAI/issues/11), [#12](https://github.com/ES2-UFPI/EsqueceramAI/issues/12) | 8 | [A Definir] | <ul><li>[ ] </li></ul> |
+| Encontrei um item | Como usuário, preciso cadastrar um item encontrado, informando suas características, fotografias, local onde foi encontrado e ponto de coleta. | [#8](https://github.com/ES2-UFPI/EsqueceramAI/issues/8), [#9](https://github.com/ES2-UFPI/EsqueceramAI/issues/9), [#10](https://github.com/ES2-UFPI/EsqueceramAI/issues/10) | 5 | [A Definir] | <ul><li>[ ] </li></ul> |
 
 ## Avaliação do Desempenho
 | Membro | Desempenho | Avaliação |
