@@ -63,13 +63,13 @@ flowchart TB
     end
 
     U --> WEB
-    WEB -->|"HTTPS / REST / JSON<br/>Chamadas assíncronas"| AUTH
-    WEB -->|"HTTPS / REST / JSON<br/>Chamadas assíncronas"| ITEMS
-    WEB -->|"HTTPS / REST / JSON<br/>Chamadas assíncronas"| SEARCH
-    WEB -->|"HTTPS / REST / JSON<br/>Chamadas assíncronas"| MATCH
-    WEB -->|"HTTPS / REST / JSON<br/>Chamadas assíncronas"| COLLECTION
-    WEB -->|"HTTPS / REST / JSON<br/>Chamadas assíncronas"| REWARD
-    WEB -->|"HTTPS / REST / JSON<br/>Chamadas assíncronas"| RECOVERY
+    WEB -->|"HTTPS / REST / JSON<br/>(multipart para fotos)"| AUTH
+    WEB -->|"HTTPS / REST / JSON<br/>(multipart para fotos)"| ITEMS
+    WEB -->|"HTTPS / REST / JSON<br/>(multipart para fotos)"| SEARCH
+    WEB -->|"HTTPS / REST / JSON<br/>(multipart para fotos)"| MATCH
+    WEB -->|"HTTPS / REST / JSON<br/>(multipart para fotos)"| COLLECTION
+    WEB -->|"HTTPS / REST / JSON<br/>(multipart para fotos)"| REWARD
+    WEB -->|"HTTPS / REST / JSON<br/>(multipart para fotos)"| RECOVERY
 
     AUTH --> REPO
     ITEMS --> REPO
@@ -149,7 +149,9 @@ O frontend nunca acessa diretamente o banco de dados.
 
 ## 1.6 Comunicação entre os módulos
 
-A comunicação entre frontend e backend ocorrerá por meio de uma **API REST**, utilizando **HTTPS**, **JSON** e chamadas assíncronas.
+A comunicação entre frontend e backend ocorrerá por meio de uma **API REST**,
+utilizando **HTTPS** e chamadas assíncronas. Requisições sem arquivos usarão
+JSON; o cadastro de item com fotografia usará `multipart/form-data`.
 
 Exemplo:
 
@@ -157,7 +159,7 @@ Exemplo:
 Aplicação Web
       |
       | POST /api/itens
-      | JSON
+      | multipart/form-data
       v
 ItemController
       |
@@ -181,7 +183,10 @@ O **Firebase Cloud Messaging (FCM)** será utilizado para enviar notificações 
 
 ### Firebase Storage
 
-O **Firebase Storage** será utilizado para armazenar as fotografias dos itens. O PostgreSQL mantém os dados estruturados e a referência necessária para acessar a imagem.
+O **Firebase Storage** será utilizado para armazenar as fotografias dos itens.
+O PostgreSQL mantém os dados estruturados e o caminho do objeto necessário para
+acessar a imagem. O backend utiliza o Firebase Admin SDK com credenciais
+privilegiadas, que não são enviadas ao navegador.
 
 ## 1.8 Padrão arquitetural
 
