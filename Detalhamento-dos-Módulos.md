@@ -427,12 +427,15 @@ sequenceDiagram
     participant MatchService as MatchService
     participant Repo as ItemRepository
     participant DB as PostgreSQL
+    participant Storage as Firebase Storage
     participant Observer as NotificationObserver
     participant FCM as Firebase FCM
 
     Encontrador->>Web: Cadastra item encontrado
     Web->>API: POST /api/itens
     API->>ItemService: registrarItem(dados)
+    ItemService->>Storage: upload da fotografia (se informada)
+    Storage-->>ItemService: storage_path
     ItemService->>Repo: salvar(item)
     Repo->>DB: INSERT item
     DB-->>Repo: Item salvo

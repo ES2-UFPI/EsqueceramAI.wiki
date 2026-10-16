@@ -10,5 +10,10 @@ Nesta página você encontra todos os tutoriais que ajudam no desenvolvimento do
 # Páginas
 
 - [Preparando o ambiente de desenvolvimento](Preparando-o-ambiente-de-desenvolvimento)
-- [Primeiros passos: Hello World com Flask](Primeiros-passos)
 - [Comunicação com o servidor: fetch, JSON e CORS](Comunicacao-com-o-servidor)
+
+# Documentação oficial
+
+- [Cloud Storage for Firebase: início rápido](https://firebase.google.com/docs/storage/web/start)
+- [Firebase Admin SDK: Cloud Storage](https://firebase.google.com/docs/storage/admin/start)
+- [Regras de segurança do Cloud Storage](https://firebase.google.com/docs/storage/security)
