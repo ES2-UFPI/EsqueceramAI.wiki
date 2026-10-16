@@ -2,6 +2,10 @@
 
 Os endpoints abaixo representam a proposta inicial e poderão ser ajustados durante a implementação.
 
+As requisições que não enviam arquivos usarão `application/json`. O cadastro
+de item com fotografia usará `multipart/form-data`, com os campos do item e o
+arquivo enviados na mesma requisição.
+
 ## Usuários
 
 ```text
