@@ -7,7 +7,7 @@
 └────────────────────┬─────────────────────┘
                      │
                 HTTPS / REST
-                   / JSON
+             JSON ou multipart
                      │
                      ▼
 ┌──────────────────────────────────────────┐
@@ -28,7 +28,9 @@
        └────────────────┘   └────────────────────┘
 ```
 
-A arquitetura combina **Arquitetura em Camadas**, **backend monolítico modular**, comunicação **REST/JSON**, **PostgreSQL**, **Firebase Storage** e **Firebase Cloud Messaging**.
+A arquitetura combina **Arquitetura em Camadas**, **backend monolítico modular**,
+comunicação REST com JSON ou `multipart/form-data` para uploads, PostgreSQL,
+Firebase Storage e Firebase Cloud Messaging.
 
 Os padrões **Abstract Factory** e **Observer** são aplicados em pontos específicos em que contribuem diretamente para a organização do sistema.
 

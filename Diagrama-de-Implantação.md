@@ -33,7 +33,7 @@ flowchart LR
         end
     end
 
-    FRONT -->|"HTTPS / REST / JSON"| API
+    FRONT -->|"HTTPS / REST / JSON ou multipart"| API
     SERVICES -->|"Acesso aos dados"| PG
     SERVICES -->|"Upload / referência da imagem"| STORAGE
     SERVICES -->|"Evento de notificação"| FCM
@@ -63,7 +63,7 @@ Executa o PostgreSQL e armazena os dados estruturados do sistema.
 
 ```text
 Navegador
-   ↓ HTTPS / REST / JSON
+   ↓ HTTPS / REST / JSON ou multipart
 Backend Flask
    ↓
 Services

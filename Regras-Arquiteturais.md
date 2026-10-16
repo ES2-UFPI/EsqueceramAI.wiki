@@ -24,7 +24,14 @@ Repositories são responsáveis pela comunicação com o PostgreSQL.
 
 ## 5.5 Regra de imagens
 
-Fotografias devem ser armazenadas no **Firebase Storage**. O PostgreSQL mantém a referência necessária.
+Fotografias devem ser armazenadas no **Firebase Storage**. O PostgreSQL mantém
+os metadados do item e o caminho do objeto no bucket. O upload deve ser
+realizado pelo backend por meio do Firebase Admin SDK; credenciais de serviço
+não podem ser expostas ao cliente.
+
+O backend deve validar tipo e tamanho do arquivo, usar nomes de objetos únicos
+e definir uma compensação caso o upload seja concluído, mas a persistência do
+item falhe. O bucket não deve ser tornado público indiscriminadamente.
 
 ## 5.6 Regra de notificações
 
