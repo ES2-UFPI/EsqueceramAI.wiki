@@ -33,7 +33,7 @@
 | Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
 |:---|:---|:---|:---:|:---|:---:|
 | **US06 - Configuração do Ambiente** | Configurar ambiente local de desenvolvimento com Docker Compose (backend, frontend, banco de dados). | [#18](https://github.com/ES2-UFPI/EsqueceramAI/issues/18) → [#54](https://github.com/ES2-UFPI/EsqueceramAI/issues/54) | 8 | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] [#54](https://github.com/ES2-UFPI/EsqueceramAI/issues/54)</li></ul> |
-| **US02 - Encontrei um item** | Criar tela de cadastro de ponto de coleta (frontend). | [#5](https://github.com/ES2-UFPI/EsqueceramAI/issues/5) → [#15](https://github.com/ES2-UFPI/EsqueceramAI/issues/15) | 5 | [Kauan Saraiva](https://github.com/kauansaraivva) | <ul><li>[x] [#15](https://github.com/ES2-UFPI/EsqueceramAI/issues/15)</li></ul> |
+| **US02 - Encontrei um item** | Criar tela de cadastro de ponto de coleta (frontend). | [#5](https://github.com/ES2-UFPI/EsqueceramAI/issues/5) → [#15](https://github.com/ES2-UFPI/EsqueceramAI/issues/15) | 5 | [Kauan Saraiva](https://github.com/kauansaraivva) <br> [Arthur Rabelo](https://github.com/arthurabelo) <br> [Cauã Martins](https://github.com/martincaua) <br> [Samara Feitosa](https://github.com/SamaraFS-tech) | <ul><li>[x] [#15](https://github.com/ES2-UFPI/EsqueceramAI/issues/15)</li></ul> |
 | Perdi um item (Pendente) | Como usuário, preciso procurar meu item perdido através de descrição e/ou foto. | [#11](https://github.com/ES2-UFPI/EsqueceramAI/issues/11), [#12](https://github.com/ES2-UFPI/EsqueceramAI/issues/12) | 16 | [A Definir] | <ul><li>[ ] </li></ul> |
 | Encontrei um item (Pendente) | Como usuário, preciso cadastrar um item encontrado, informando suas características, fotografias, local onde foi encontrado e ponto de coleta. | [#8](https://github.com/ES2-UFPI/EsqueceramAI/issues/8), [#9](https://github.com/ES2-UFPI/EsqueceramAI/issues/9), [#10](https://github.com/ES2-UFPI/EsqueceramAI/issues/10) | 17 | [A Definir] | <ul><li>[ ] </li></ul> |
 
@@ -69,7 +69,7 @@
 ## Sprint Retrospective
 
 ### Problemas
-
+- Adicionamos novas histórias de usuário, conforme pedido pelo product owner (professor) mas não houve a preocupação por parte da equipe de como ficaria a parte do frontend, as telas, por isso, essa parte será remanejada para SPRINT 2.
 - Replanejamento: O Sprint 1 original (#11, #12, #8, #9, #10) não foi totalmente implementado na Sprint 1. A equipe redirecionou os esforços para:
   - Configuração do ambiente (#54)
   - Cadastro de pontos de coleta (#15)
