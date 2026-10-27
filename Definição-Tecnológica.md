@@ -43,27 +43,25 @@ O **PostgreSQL** será utilizado como banco relacional.
 - integração com Python;
 - adequado aos relacionamentos entre usuários, itens, matches, postos e recompensas.
 
-## 4.4 Firebase Storage
+## 4.4 Armazenamento de imagens — Supabase Storage
 
-O **Firebase Storage** será utilizado para armazenar fotografias dos itens.
+O **Supabase Storage** será utilizado para armazenar fotografias dos itens no
+MVP, pois a equipe definiu que não serão utilizados serviços pagos.
 
-O Storage é um bucket do Google Cloud Storage integrado ao Firebase, apropriado
-para arquivos enviados pelos usuários. As imagens não serão armazenadas
+O Supabase Storage fornece buckets para arquivos enviados pelos usuários. As
+imagens não serão armazenadas
 diretamente como arquivos binários no PostgreSQL. O banco mantém os dados
 estruturados e o caminho do objeto no bucket, como
 `items/{item_id}/{uuid}.jpg`.
 
-O backend Flask utilizará o Firebase Admin SDK para enviar as imagens. A
-credencial de serviço ficará somente no backend, nunca no navegador. A
-aplicação deve validar tamanho e tipo MIME antes do upload e não deve tornar o
-bucket inteiro público. Para exibir uma imagem, o backend deve fornecer uma
-URL de download conforme a política de acesso definida pela equipe.
+O backend Flask utilizará a Supabase service role key para enviar as imagens.
+Essa chave ficará somente no backend, nunca no navegador. A aplicação deve
+validar tamanho e tipo MIME antes do upload e não deve tornar o bucket inteiro
+público. Para exibir uma imagem, o backend deve fornecer uma URL assinada.
 
-O Cloud Storage for Firebase exige atualmente o plano Blaze, com faturamento
-vinculado. O nome do bucket deve ser obtido no console do Firebase; buckets
-novos normalmente usam o formato `PROJECT_ID.firebasestorage.app`, enquanto
-buckets legados podem usar `PROJECT_ID.appspot.com`. O valor usado pelo Admin
-SDK não deve conter o prefixo `gs://`.
+O Firebase Storage não será usado no MVP, porque exige atualmente o plano
+Blaze. O Firebase Cloud Messaging permanece opcional para notificações e não
+é necessário para o funcionamento básico do cadastro.
 
 ## 4.5 Firebase Cloud Messaging
 

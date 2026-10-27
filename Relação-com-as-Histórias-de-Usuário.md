@@ -29,7 +29,7 @@ Categoria: Eletrônico
    ↓
 Marca / modelo / características
    ↓
-Foto → Firebase Storage
+Foto → Supabase Storage
    ↓
 Item → PostgreSQL
    ↓

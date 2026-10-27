@@ -427,7 +427,7 @@ sequenceDiagram
     participant MatchService as MatchService
     participant Repo as ItemRepository
     participant DB as PostgreSQL
-    participant Storage as Firebase Storage
+    participant Storage as Supabase Storage
     participant Observer as NotificationObserver
     participant FCM as Firebase FCM
 

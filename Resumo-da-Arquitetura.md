@@ -22,7 +22,7 @@
                 │              │
                 ▼              ▼
        ┌────────────────┐   ┌────────────────────┐
-       │   PostgreSQL   │   │      Firebase      │
+       │   PostgreSQL   │   │ Supabase + Firebase│
        │ Dados do       │   │ Storage + FCM      │
        │ sistema        │   │ Fotos + Notificações│
        └────────────────┘   └────────────────────┘
@@ -30,7 +30,7 @@
 
 A arquitetura combina **Arquitetura em Camadas**, **backend monolítico modular**,
 comunicação REST com JSON ou `multipart/form-data` para uploads, PostgreSQL,
-Firebase Storage e Firebase Cloud Messaging.
+Supabase Storage e, opcionalmente, Firebase Cloud Messaging.
 
 Os padrões **Abstract Factory** e **Observer** são aplicados em pontos específicos em que contribuem diretamente para a organização do sistema.
 

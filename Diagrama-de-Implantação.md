@@ -28,7 +28,7 @@ flowchart LR
             PG[("PostgreSQL")]
         end
         subgraph FBNODE["Serviços Firebase"]
-            STORAGE["Firebase Storage"]
+            STORAGE["Supabase Storage"]
             FCM["Firebase Cloud Messaging"]
         end
     end
@@ -54,9 +54,9 @@ Executa o backend em **Python/Flask** e é responsável por expor a API, autenti
 
 Executa o PostgreSQL e armazena os dados estruturados do sistema.
 
-### Serviços Firebase
+### Serviços externos
 
-- **Firebase Storage:** armazenamento de imagens;
+- **Supabase Storage:** armazenamento de imagens;
 - **Firebase Cloud Messaging:** envio de notificações.
 
 ## 3.3 Comunicação entre os nós
@@ -76,7 +76,7 @@ PostgreSQL
 Para imagens:
 
 ```text
-Navegador → Backend → Firebase Storage
+Navegador → Backend → Supabase Storage
 ```
 
 Para notificações:

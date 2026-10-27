@@ -221,5 +221,5 @@ A resposta é `400` com `{"erro": "nome e local são obrigatórios"}`, que é a 
 Este tutorial usa JSON e itens em memória para explicar a comunicação básica.
 Nas rotas reais, o cadastro sem imagem poderá usar JSON, mas o cadastro com
 fotografia deverá usar `multipart/form-data`. A persistência em PostgreSQL e o
-upload de imagens para o Firebase Storage serão tratados na implementação do
+upload de imagens para o Supabase Storage serão tratados na implementação do
 backend.

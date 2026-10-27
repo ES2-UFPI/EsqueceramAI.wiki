@@ -58,7 +58,7 @@ flowchart TB
     DB[("PostgreSQL")]
 
     subgraph EXTERNAL["Serviços Externos"]
-        STORAGE["Firebase Storage"]
+        STORAGE["Supabase Storage"]
         FCM["Firebase Cloud Messaging"]
     end
 
@@ -181,12 +181,13 @@ Os módulos internos do backend devem se comunicar por meio de serviços, interf
 
 O **Firebase Cloud Messaging (FCM)** será utilizado para enviar notificações quando ocorrerem eventos relevantes, principalmente quando um possível match for identificado.
 
-### Firebase Storage
+### Armazenamento de imagens
 
-O **Firebase Storage** será utilizado para armazenar as fotografias dos itens.
+O **Supabase Storage** será utilizado no MVP para armazenar as fotografias dos itens.
 O PostgreSQL mantém os dados estruturados e o caminho do objeto necessário para
-acessar a imagem. O backend utiliza o Firebase Admin SDK com credenciais
-privilegiadas, que não são enviadas ao navegador.
+acessar a imagem. O backend utiliza a Supabase service role key, que não é
+enviada ao navegador. O Firebase Storage fica como alternativa futura, pois
+exige o plano Blaze.
 
 ## 1.8 Padrão arquitetural
 
