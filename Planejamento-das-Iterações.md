@@ -79,7 +79,8 @@
 
 ### Ações
 
-- Continuar com os epics planejados para a Sprint 2
+- Continuar com os issues planejados para a Sprint 2
 - Finalizar o escopo do Sprint 1 com o restante dos itens originais (#11, #12, #8, #9, #10) assim que possível
 - Garantir entrega completa do MVP da base de objetos perdidos/encontrados
 - Implementar tarefas épicas de Sprint 2 como planejado
+- Priorizar a finalização da próxima sprint o mais breve possível para evitar estresse excessivo da equipe às vésperas da Sprint Review.
