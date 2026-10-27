@@ -32,16 +32,18 @@
 ## História Planejada do Sprint
 | Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
 |:---|:---|:---|:---:|:---|:---:|
-| Perdi um item | Como usuário, preciso procurar meu item perdido através de descrição e/ou foto. | [#11](https://github.com/ES2-UFPI/EsqueceramAI/issues/11), [#12](https://github.com/ES2-UFPI/EsqueceramAI/issues/12) | 16 | [A Definir] | <ul><li>[ ] </li></ul> |
-| Encontrei um item | Como usuário, preciso cadastrar um item encontrado, informando suas características, fotografias, local onde foi encontrado e ponto de coleta. | [#8](https://github.com/ES2-UFPI/EsqueceramAI/issues/8), [#9](https://github.com/ES2-UFPI/EsqueceramAI/issues/9), [#10](https://github.com/ES2-UFPI/EsqueceramAI/issues/10) | 17 | [A Definir] | <ul><li>[ ] </li></ul> |
+| **US06 - Configuração do Ambiente** | Configurar ambiente local de desenvolvimento com Docker Compose (backend, frontend, banco de dados). | [#18](https://github.com/ES2-UFPI/EsqueceramAI/issues/18) → [#54](https://github.com/ES2-UFPI/EsqueceramAI/issues/54) | 8 | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] [#54](https://github.com/ES2-UFPI/EsqueceramAI/issues/54)</li></ul> |
+| **US02 - Encontrei um item** | Criar tela de cadastro de ponto de coleta (frontend). | [#5](https://github.com/ES2-UFPI/EsqueceramAI/issues/5) → [#15](https://github.com/ES2-UFPI/EsqueceramAI/issues/15) | 5 | [Kauan Saraiva](https://github.com/kauansaraivva) | <ul><li>[x] [#15](https://github.com/ES2-UFPI/EsqueceramAI/issues/15)</li></ul> |
+| Perdi um item (Pendente) | Como usuário, preciso procurar meu item perdido através de descrição e/ou foto. | [#11](https://github.com/ES2-UFPI/EsqueceramAI/issues/11), [#12](https://github.com/ES2-UFPI/EsqueceramAI/issues/12) | 16 | [A Definir] | <ul><li>[ ] </li></ul> |
+| Encontrei um item (Pendente) | Como usuário, preciso cadastrar um item encontrado, informando suas características, fotografias, local onde foi encontrado e ponto de coleta. | [#8](https://github.com/ES2-UFPI/EsqueceramAI/issues/8), [#9](https://github.com/ES2-UFPI/EsqueceramAI/issues/9), [#10](https://github.com/ES2-UFPI/EsqueceramAI/issues/10) | 17 | [A Definir] | <ul><li>[ ] </li></ul> |
 
 ## Avaliação do Desempenho
 | Membro | Desempenho | Avaliação |
 |:---|:---|:---|
-| Arthur Rabelo | ... | ... |
-| Cauã Martins | ... | ... |
-| Kauan Saraiva | ... | ... |
-| Samara Feitosa | ... | ... |
+| Arthur Rabelo | Configuração do ambiente e pipeline de CI/CD | + Alta organização e padronização do ambiente, implementando Docker Compose para garantir ambiente de desenvolvimento consistente, além de workflow de CI e tentativa de deploy automático com Render e Vercel, revisão de Pull Requests e preenchimento de tabela da reunião diária. |
+| Cauã Martins | Revisão e qualidade de código | + Contribuição valiosa na revisão de PR, frontend e manutenção da qualidade do código. |
+| Kauan Saraiva | Desenvolvimento Frontend | + Entrega bem-sucedida da tela de cadastro de pontos de coleta, iniciativa e colaboração. |
+| Samara Feitosa | Desenvolvimento Backend, banco de dados e testes | + Contribuição valiosa nas camadas de serviço e testes, garantindo estabilidade e qualidade do código, além de fazer a criação do diagrama entidade relacionamento e banco de dados. |
 
 ## Sprint Review
 
@@ -49,20 +51,20 @@
 
 - Implementar fluxo para quem perdeu um item (Busca).
 - Implementar fluxo para quem encontrou um item (Cadastro).
-- **[:heavy_check: US04](https://github.com/ES2-UFPI/EsqueceramAI/issues/26)** - Validação de Propriedade por Pergunta de Segurança / Detalhe Oculto (implementação planejada para Sprint 2)
-- **[:heavy_check: US05](https://github.com/ES2-UFPI/EsqueceramAI/issues/32)** - Termo de Retirada com Registro de CPF e Assinatura Digital (implementação planejada para Sprint 2)
-- **[:heavy_check: US07](https://github.com/ES2-UFPI/EsqueceramAI/issues/39)** - Controle de Inventário e Localização Física no Posto de Coleta (implementação planejada para Sprint 2)
-- **[:heavy_check: US08](https://github.com/ES2-UFPI/EsqueceramAI/issues/44)** - Política de Caducidade / Descarte (implementação planejada para Sprint 2)
-- **[:heavy_check: US09](https://github.com/ES2-UFPI/EsqueceramAI/issues/49)** - Notificação Automática de Match (implementação planejada para Sprint 2)
-- **[:heavy_check: US10](https://github.com/ES2-UFPI/EsqueceramAI/issues/51)** - Filtros de pesquisa por localidade/região (implementação planejada para Sprint 2)
+- **[US04](https://github.com/ES2-UFPI/EsqueceramAI/issues/26)** - Validação de Propriedade por Pergunta de Segurança / Detalhe Oculto (implementação planejada para Sprint 2)
+- **[US05](https://github.com/ES2-UFPI/EsqueceramAI/issues/32)** - Termo de Retirada com Registro de CPF e Assinatura Digital (implementação planejada para Sprint 2)
+- **[US07](https://github.com/ES2-UFPI/EsqueceramAI/issues/39)** - Controle de Inventário e Localização Física no Posto de Coleta (implementação planejada para Sprint 2)
+- **[US08](https://github.com/ES2-UFPI/EsqueceramAI/issues/44)** - Política de Caducidade / Descarte (implementação planejada para Sprint 2)
+- **[US09](https://github.com/ES2-UFPI/EsqueceramAI/issues/49)** - Notificação Automática de Match (implementação planejada para Sprint 2)
+- **[US10](https://github.com/ES2-UFPI/EsqueceramAI/issues/51)** - Filtros de pesquisa por localidade/região (implementação planejada para Sprint 2)
 
 ### Implementado
 
 **Sprint 1**
-- **[:heavy_check: US06](https://github.com/ES2-UFPI/EsqueceramAI/issues/18)** - Configuração do Ambiente
-  - [:heavy_check: Criar ambiente local com Docker Compose](https://github.com/ES2-UFPI/EsqueceramAI/issues/54) (Milestone Sprint 1)
-- **[:heavy_check: US02](https://github.com/ES2-UFPI/EsqueceramAI/issues/5)** - Encontrei um item
-  - [:heavy_check: Criar tela de cadastro de ponto de coleta](https://github.com/ES2-UFPI/EsqueceramAI/issues/15) (Milestone Sprint 1, Frontend)
+- **[US06](https://github.com/ES2-UFPI/EsqueceramAI/issues/18)** - Configuração do Ambiente
+  - [Criar ambiente local com Docker Compose](https://github.com/ES2-UFPI/EsqueceramAI/issues/54) (Milestone Sprint 1)
+- **[US02](https://github.com/ES2-UFPI/EsqueceramAI/issues/5)** - Encontrei um item
+  - [Criar tela de cadastro de ponto de coleta](https://github.com/ES2-UFPI/EsqueceramAI/issues/15) (Milestone Sprint 1, Frontend)
 
 ## Sprint Retrospective
 
@@ -71,8 +73,9 @@
 - Replanejamento: O Sprint 1 original (#11, #12, #8, #9, #10) não foi totalmente implementado na Sprint 1. A equipe redirecionou os esforços para:
   - Configuração do ambiente (#54)
   - Cadastro de pontos de coleta (#15)
-  - Preparação para próximos epics (US04, US05, US07, US08, US09, US10)
-- Devido ao replanejamento, os pontos originais da Sprint 1 não foram transferidos para Sprints posteriores
+  - Preparação para próximos sprints (US04, US05, US07, US08, US09, US10)
+- Devido ao replanejamento, os pontos originais da Sprint 1 serão transferidos para Sprints posteriores
+- **Procrastinação da equipe.**
 
 ### Ações
 
