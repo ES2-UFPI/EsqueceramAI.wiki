@@ -1,5 +1,6 @@
 # Atalhos
 - [Sprint 1](https://github.com/ES2-UFPI/EsqueceramAI/wiki/Planejamento-das-Itera%C3%A7%C3%B5es#sprint-1)
+- [Sprint 2](https://github.com/ES2-UFPI/EsqueceramAI/wiki/Planejamento-das-Itera%C3%A7%C3%B5es#sprint-2)
 
 # Histórico de revisões deste documento
 | Data | Versão | Descrição | Ator |
