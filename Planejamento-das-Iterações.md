@@ -76,9 +76,14 @@
   - Preparação para próximos sprints (US04, US05, US07, US08, US09, US10)
 - Devido ao replanejamento, os pontos originais da Sprint 1 serão transferidos para Sprints posteriores
 - **Procrastinação da equipe.**
+- **Problemas de desempenho do notebook:** O notebook do Arthur (Positivo motion gray c4128e) apresenta desempenho péssimo e trava bastante, o que dificultou significativamente o desenvolvimento e o teste das tasks. Cada ação realizada no notebook travava o processo.
+- **Dificuldades de comunicação:** Ninguém falava nada no grupo do WhatsApp e na noite anterior a cada reunião diária ficávamos loucos tentando fazer alguma coisa.
+- **Foco em atividades não prioritárias:** Acredito que o responsável pela incompletude fui eu (Arthur Rabelo), pois fui distraído criando novas histórias de usuário (a pedido do professor, que afirmou que haviam poucas), tentando configurar o deploy, script de CI, Docker e não fiz minha parte, que era bem mais simples. Acredito que o responsável pela incompletude fui eu, pois a Samara fez o diagrama entidade relacionamento e o banco de dados postgresql, o Cauã fez um protótipo de tela (tanto o Cauã quanto a Samara estavam dependentes de mim para saber como seria), o Kauan foi o primeiro a terminar, disse que ia fazer logo para se livrar logo no início da sprint. Eu me distraí criando novas histórias de usuário, tentando configurar o deploy, script de CI, docker e não fiz minha parte, que era bem mais simples que isso, mas eu não teria como testar, por isso insisti em fazer logo essas outras atividades.
+- **Problemas de deploy:** Ao fazer merge com a dev, fui tentar fazer deploy do backend para o render e do frontend para o Vercel e como o notebook trava bastante e não sabia um caminho certo passo a passo de como fazer isso, fiquei um tempo enorme em tentativas e erros e não deu tempo acabar para passar para as histórias de usuário que fiquei responsável, que foi criar endpoints para fazer get nos itens cadastrados e fazer post para cadastrar novo item.
+- **Histórias de usuário não entregues:** A grande maioria das tasks (issues) ficarão para sprint 2.
+- **Feedback do professor:** O professor deu feedback no início da sprint dizendo que tinha poucas histórias de usuário, então eu, Arthur Rabelo, fiz novas histórias de usuário mas atribui para SPRINT 2, apenas a parte dos postos de coleta que deixei na Sprint 1 e deixei o Kauan responsável, já que ele deu essa ideia. Mesmo o professor dizendo que tinha pouca coisa para fazer, não consegui entregar a tempo.
 
 ### Ações
-
 - Continuar com os issues planejados para a Sprint 2
 - Finalizar o escopo do Sprint 1 com o restante dos itens originais (#11, #12, #8, #9, #10) assim que possível
 - Garantir entrega completa do MVP da base de objetos perdidos/encontrados
