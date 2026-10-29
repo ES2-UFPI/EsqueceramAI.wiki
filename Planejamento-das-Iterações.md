@@ -6,6 +6,8 @@
 | --- | --- | --- | ---|
 | 14/10/2026 | 0.1.0 | Sprint 1: Criação inicial do planejamento com as funcionalidades de Itens Perdidos e Encontrados. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 27/10/2026 | 0.1.1 | Sprint 1: Adaptação para Sprint Review 1. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 28/10/2026 | 0.1.2 | Sprint 1: Sprint Review. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 29/10/2026 | 0.1.3 | Sprint 1: Sprint Retrospective. | [Arthur Rabelo](https://github.com/arthurabelo) |
 
 # Sprint 1
 
