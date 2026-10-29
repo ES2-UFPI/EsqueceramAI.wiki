@@ -66,6 +66,25 @@
 - **[US02](https://github.com/ES2-UFPI/EsqueceramAI/issues/5)** - Encontrei um item
   - [Criar tela de cadastro de ponto de coleta](https://github.com/ES2-UFPI/EsqueceramAI/issues/15) (Milestone Sprint 1, Frontend)
 
+### Burndown
+
+Pontos restantes ao longo da Sprint 1 (15/10 a 27/10/2026). Total de pontos planejados: 64.
+
+```mermaid
+xychart-beta
+    title "Burndown da Sprint I (pontos restantes)"
+    x-axis ["15/10", "16/10", "17/10", "18/10", "19/10", "20/10", "21/10", "22/10", "23/10", "24/10", "25/10", "26/10", "27/10"]
+    y-axis "Pontos" 0 --> 80
+    line [64, 59.2, 54.4, 49.6, 44.8, 40, 35.2, 30.4, 25.6, 20.8, 16, 11.2, 0]
+    line [64, 66, 68, 70, 72, 70, 65, 55, 45, 35, 30, 28, 28]
+```
+
+A linha contínua azul representa a linha ideal de progresso, que vai de 64 pontos em 15/10 a 0 em 27/10. A linha amarela mostra o progresso real, que reflete o aumento do escopo observado no burn-up do GitHub entre 20/10 e 22/10 (quando o número de valor de esforço abertos saltou de 14 para 43), indicando a adição de novas histórias de usuário a pedido do professor.
+
+O gráfico reflete que o time adicionou novos pontos durante a sprint (subindo para cerca de 72 pontos estimados em 19-20/10) e que o trabalho real não foi concluído conforme o planejado. Em 27/10, restavam aproximadamente 28 pontos (cerca de 44% do total), com a sprint vencida em 2 dias e a maior parte das tarefas sendo transferida para a Sprint 2.
+
+**Nota:** O aumento de 11 para 43 items entre 15/10 e 22/10 reflete a expansão do escopo da sprint.
+
 ## Sprint Retrospective
 
 ### Problemas
