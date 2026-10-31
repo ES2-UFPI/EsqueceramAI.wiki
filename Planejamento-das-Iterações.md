@@ -41,12 +41,12 @@
 | Encontrei um item (Pendente) | Como usuário, preciso cadastrar um item encontrado, informando suas características, fotografias, local onde foi encontrado e ponto de coleta. | [#8](https://github.com/ES2-UFPI/EsqueceramAI/issues/8), [#9](https://github.com/ES2-UFPI/EsqueceramAI/issues/9), [#10](https://github.com/ES2-UFPI/EsqueceramAI/issues/10) | 17 | [A Definir] | <ul><li>[ ] </li></ul> |
 
 ## Avaliação do Desempenho
-| Membro | Desempenho | Avaliação |
-|:---|:---|:---|
-| Arthur Rabelo | Configuração do ambiente e pipeline de CI/CD | + Alta organização e padronização do ambiente, implementando Docker Compose para garantir ambiente de desenvolvimento consistente, além de workflow de CI e tentativa de deploy automático com Render e Vercel, revisão de Pull Requests e preenchimento de tabela da reunião diária. |
-| Cauã Martins | Revisão e qualidade de código | + Contribuição valiosa na revisão de PR, frontend e manutenção da qualidade do código. |
-| Kauan Saraiva | Desenvolvimento Frontend | + Entrega bem-sucedida da tela de cadastro de pontos de coleta, iniciativa e colaboração. |
-| Samara Feitosa | Desenvolvimento Backend, banco de dados e testes | + Contribuição valiosa nas camadas de serviço e testes, garantindo estabilidade e qualidade do código, além de fazer a criação do diagrama entidade relacionamento e banco de dados. |
+| Membro | Desempenho | Avaliação | Pontuação |
+|:---|:---|:---|:---|
+| Arthur Rabelo | Configuração do ambiente e pipeline de CI/CD | + Alta organização e padronização do ambiente, implementando Docker Compose para garantir ambiente de desenvolvimento consistente, além de workflow de CI e tentativa de deploy automático com Render e Vercel, revisão de Pull Requests e preenchimento de tabela da reunião diária. | 1.0 |
+| Cauã Martins | Revisão e qualidade de código | + Contribuição valiosa na revisão de PR, frontend e manutenção da qualidade do código. | 1.0 |
+| Kauan Saraiva | Desenvolvimento Frontend | + Entrega bem-sucedida da tela de cadastro de pontos de coleta, iniciativa e colaboração. | 1.0 |
+| Samara Feitosa | Desenvolvimento Backend, banco de dados e testes | + Contribuição valiosa nas camadas de serviço e testes, garantindo estabilidade e qualidade do código, além de fazer a criação do diagrama entidade relacionamento e banco de dados. | 1.0 |
 
 ## Sprint Review
 
