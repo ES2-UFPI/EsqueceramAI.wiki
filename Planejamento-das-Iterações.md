@@ -68,25 +68,37 @@
   - [Criar ambiente local com Docker Compose](https://github.com/ES2-UFPI/EsqueceramAI/issues/54) (Milestone Sprint 1)
 - **[US02](https://github.com/ES2-UFPI/EsqueceramAI/issues/5)** - Encontrei um item
   - [Criar tela de cadastro de ponto de coleta](https://github.com/ES2-UFPI/EsqueceramAI/issues/15) (Milestone Sprint 1, Frontend)
-
 ### Burndown
 
-Pontos restantes ao longo da Sprint 1 (15/10 a 27/10/2026). Total de pontos planejados: 64.
+Pontos restantes ao longo da Sprint 1 (15/10 a 27/10/2026). Total de pontos planejados: 40. Total de pontos após adições: 74.
 
-```mermaid
-xychart-beta
-    title "Burndown da Sprint I (pontos restantes)"
-    x-axis ["15/10", "16/10", "17/10", "18/10", "19/10", "20/10", "21/10", "22/10", "23/10", "24/10", "25/10", "26/10", "27/10"]
-    y-axis "Pontos" 0 --> 80
-    line [64, 59.2, 54.4, 49.6, 44.8, 40, 35.2, 30.4, 25.6, 20.8, 16, 11.2, 0]
-    line [64, 66, 68, 70, 72, 70, 65, 55, 45, 35, 30, 28, 28]
-```
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/daa91cd5-fc80-4ed4-8fc4-8a394f1f9135" />
 
-A linha contínua azul representa a linha ideal de progresso, que vai de 64 pontos em 15/10 a 0 em 27/10. A linha amarela mostra o progresso real, que reflete o aumento do escopo observado no burn-up do GitHub entre 20/10 e 22/10 (quando o número de valor de esforço abertos saltou de 14 para 43), indicando a adição de novas histórias de usuário a pedido do professor.
+A **linha contínua laranja** representa a **linha ideal de progresso**, que inicia em `40 pontos` em 15/10 e reduz linearmente até atingir `0 pontos` em 27/10. A **linha vermelha** mostra o **progresso real (Atual)**, que reflete o total de pontos que ainda restavam para o time concluir. Em 19/10, devido a um grande aumento de escopo, a estimativa total restante saltou para o pico de **74 pontos**.
 
-O gráfico reflete que o time adicionou novos pontos durante a sprint (subindo para cerca de 72 pontos estimados em 19-20/10) e que o trabalho real não foi concluído conforme o planejado. Em 27/10, restavam aproximadamente 28 pontos (cerca de 44% do total), com a sprint vencida em 2 dias e a maior parte das tarefas sendo transferida para a Sprint 2.
+O gráfico reflete que o trabalho real não foi concluído conforme o planejado devido a esse crescimento de escopo que se manteve alto. Em 27/10, ao fim do prazo original, restavam **49 pontos pendentes** (um valor superior ao planejamento ideal devido às expansões introduzidas ao longo do período), resultando em um débito técnico expressivo a ser transferido para a Sprint 2.
 
-**Nota:** O aumento de 11 para 43 items entre 15/10 e 22/10 reflete a expansão do escopo da sprint.
+> 💡 **Nota:** A **linha azul clara** representa a projeção **Ideal (Real)** recalculada a partir do pico de alteração de escopo do dia 19/10, evidenciando o novo caminho teórico que o time deveria ter seguido para zerar as pendências.
+
+---
+
+### Burnup
+
+**Pontos entregues vs. Escopo total ao longo da Sprint 1 (15/10 a 27/10/2026). Total de pontos alcançados no escopo máximo: 74.**
+
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/fa08bff6-638c-49ed-9876-ee0d0fdba442" />
+
+A **linha laranja** representa o **escopo total acumulado (Ideal)** de resolução de issues do projeto, que começou em `0` e subiu progressivamente, alcançando o topo de **74 pontos** no dia 27/10, que seria quando todas as issues estariam concluídas. A **linha verde** mostra a **entrega real realizada pelo time (Completa)**.
+
+O gráfico demonstra os momentos exatos em que as entregas aconteceram em relação ao crescimento do escopo:
+* **Período de 15/10 a 19/10:** A entrega de pontos permaneceu zerada (`0 pts`), indicando foco em desenvolvimento interno sem fechar as primeiras histórias.
+* **Dia 20/10:** Primeiro progresso computado, subindo para **6 pontos concluídos**.
+* **Período de 21/10 a 25/10:** Estabilização temporária em **12 pontos concluídos**.
+* **Reta final (26/10 a 27/10):** Retomada nas entregas, evoluindo para `20` e fechando a Sprint com um total de **25 pontos concluídos**.
+
+Como o escopo final exigia a entrega de **74 pontos** e apenas **25 foram finalizados**, o time concluiu aproximadamente **33,7% do escopo total real**, gerando um débito técnico exato de **49 pontos** pendentes para a *Sprint 2*.
+
+> ⚠️ **Nota de Alerta:** Embora o time tenha demonstrado uma evolução na entrega final (subindo de `12` para `25` pontos nos últimos dois dias), a distância para a meta total de `74 pontos` aumentou significativamente devido ao crescimento contínuo da linha de escopo.
 
 ## Sprint Retrospective
 
