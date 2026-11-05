@@ -5,10 +5,11 @@
 # Histórico de revisões deste documento
 | Data | Versão | Descrição | Ator |
 | --- | --- | --- | ---|
-| 14/10/2026 | 0.1.0 | Sprint 1: Criação inicial do planejamento com as funcionalidades de Itens Perdidos e Encontrados. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 27/10/2026 | 0.1.1 | Sprint 1: Adaptação para Sprint Review 1. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 28/10/2026 | 0.1.2 | Sprint 1: Sprint Review. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 29/10/2026 | 0.1.3 | Sprint 1: Sprint Retrospective. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 14/10/2026 | 1.0.0 | Sprint 1: Criação inicial do planejamento com as funcionalidades de Itens Perdidos e Encontrados. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 27/10/2026 | 1.0.1 | Sprint 1: Adaptação para Sprint Review 1. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 28/10/2026 | 1.0.2 | Sprint 1: Sprint Review. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 29/10/2026 | 1.0.3 | Sprint 1: Sprint Retrospective. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 04/11/2026 | 2.0.0 | Sprint 2: Planejamento da Sprint. | [Arthur Rabelo](https://github.com/arthurabelo) |
 
 # Sprint 1
 
@@ -123,3 +124,71 @@ Como o escopo final exigia a entrega de **74 pontos** e apenas **25 foram finali
 - Garantir entrega completa do MVP da base de objetos perdidos/encontrados
 - Implementar tarefas épicas de Sprint 2 como planejado
 - Priorizar a finalização da próxima sprint o mais breve possível para evitar estresse excessivo da equipe às vésperas da Sprint Review.
+
+# Sprint 2
+
+## Informações do Sprint
+| Descrição | Valor |
+|:--- |:--- |
+| Data de Início | 05/11/2026 |
+| Data de Término| 17/11/2026 |
+| Total de Pontos | 113 |
+| Duração | 11 dias |
+| Líder | [Cauã Martins](https://github.com/martincaua) |
+
+## Papéis
+| Papel | Nome |
+|:---|:---|
+| Product Owner|[Arthur Rabelo](https://github.com/arthurabelo) |
+| Scrum Master|[Cauã Martins](https://github.com/martincaua)|
+| Líder da Sprint|[Cauã Martins](https://github.com/martincaua)|
+| Desenvolvedor e Revisor|[Arthur Rabelo](https://github.com/arthurabelo)|
+| Desenvolvedor e Revisor|[Cauã Martins](https://github.com/martincaua) |
+| Desenvolvedor e Revisor|[Kauan Saraiva](https://github.com/kauansaraivva) |
+| Desenvolvedor e Revisor|[Samara Feitosa](https://github.com/SamaraFS-tech) |
+
+
+## História Planejada do Sprint
+| Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
+|:---|:---|:---|:---:|:---|:---:|
+| US04 - Validação de Propriedade por Pergunta de Segurança / Detalhe Oculto [#26](https://github.com/ES2-UFPI/EsqueceramAI/issues/26) | validar a posse do objeto antes da liberação | [#27](https://github.com/ES2-UFPI/EsqueceramAI/issues/27), [#28](https://github.com/ES2-UFPI/EsqueceramAI/issues/28), [#29](https://github.com/ES2-UFPI/EsqueceramAI/issues/29), [#30](https://github.com/ES2-UFPI/EsqueceramAI/issues/30), [#31](https://github.com/ES2-UFPI/EsqueceramAI/issues/31) | 30 | [A Definir](https://github.com/#) | <ul><li>[ ] </li></ul> |
+| US05 - Termo de Retirada com Registro de CPF e Assinatura Digital [#32](https://github.com/ES2-UFPI/EsqueceramAI/issues/32) | Deve ser possível registrar a entrega do objeto com o CPF e documento com foto do retirante para ter respaldo legal caso o item seja contestado posteriormente. | [#33](https://github.com/ES2-UFPI/EsqueceramAI/issues/33), [#34](https://github.com/ES2-UFPI/EsqueceramAI/issues/34), [#35](https://github.com/ES2-UFPI/EsqueceramAI/issues/35), [#36](https://github.com/ES2-UFPI/EsqueceramAI/issues/36), [#37](https://github.com/ES2-UFPI/EsqueceramAI/issues/37), [#38](https://github.com/ES2-UFPI/EsqueceramAI/issues/38) | 25 | [A Definir](https://github.com/#) | <ul><li>[ ] </li></ul> |
+| US07 - Controle de Inventário e Localização Física no Posto de Coleta [#39](https://github.com/ES2-UFPI/EsqueceramAI/issues/39) | Como funcionário do posto de coleta, quero atribuir um código de prateleira/gaveta ao item cadastrado para encontrá-lo rapidamente quando o dono vier retirar. | [#40](https://github.com/ES2-UFPI/EsqueceramAI/issues/40), [#41](https://github.com/ES2-UFPI/EsqueceramAI/issues/41), [#42](https://github.com/ES2-UFPI/EsqueceramAI/issues/42), [#43](https://github.com/ES2-UFPI/EsqueceramAI/issues/43) | 10 | [A Definir](https://github.com/#) | <ul><li>[ ] </li></ul> |
+| US08 - Política de Caducidade / Descarte [#44](https://github.com/ES2-UFPI/EsqueceramAI/issues/44) | Como administrador do sistema, quero que itens armazenados há mais de 90 dias sem reivindicação mudem o status para "Disponível para doação/descarte" para liberar espaço físico no posto de coleta. | [#45](https://github.com/ES2-UFPI/EsqueceramAI/issues/45), [#46](https://github.com/ES2-UFPI/EsqueceramAI/issues/46), [#47](https://github.com/ES2-UFPI/EsqueceramAI/issues/47), [#48](https://github.com/ES2-UFPI/EsqueceramAI/issues/48) | 18 | [A Definir](https://github.com/#) | <ul><li>[ ] </li></ul> |
+| US09 - Notificação Automática de Match [#49](https://github.com/ES2-UFPI/EsqueceramAI/issues/49) | Como usuário que perdeu um item, quero receber uma notificação (por e-mail ou WhatsApp) assim que o algoritmo identificar alta similaridade entre o meu relato e um item recém-cadastrado, para que eu não precise checar o app manualmente todo dia. | [#50](https://github.com/ES2-UFPI/EsqueceramAI/issues/50) | 20 | [A Definir](https://github.com/#) | <ul><li>[ ] </li></ul> |
+| US10 - Filtros de pesquisa por localidade/região [#51](https://github.com/ES2-UFPI/EsqueceramAI/issues/51) | Como usuário que perdeu um objeto e tem certa noção de onde perdeu, quero filtrar e priorizar resultados com base na localidade para encontrar mais facilmente os registros de objetos perdidos que correspondem à região onde acredito tê-lo perdido. | [#52](https://github.com/ES2-UFPI/EsqueceramAI/issues/52), [#53](https://github.com/ES2-UFPI/EsqueceramAI/issues/53) | 10 | [A Definir](https://github.com/#) | <ul><li>[ ] </li></ul> |
+| **Total** | | | **113** |
+
+## Avaliação do Desempenho
+| Membro | Desempenho | Avaliação | Pontuação |
+|:---|:---|:---|:---|
+| Arthur Rabelo | - | - | 1.0 |
+| Cauã Martins | - | - | 1.0 |
+| Kauan Saraiva | - | - | 1.0 |
+| Samara Feitosa | - | - | 1.0 |
+
+## Sprint Review
+
+### Planejado
+
+- 
+
+### Implementado
+
+**Sprint 2**
+- 
+### Burndown
+- 
+
+---
+
+### Burnup
+-
+
+## Sprint Retrospective
+
+### Problemas
+- 
+
+### Ações
+- 
