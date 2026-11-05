@@ -22,6 +22,7 @@ erDiagram
 
     USUARIO {
         bigint id PK
+        varchar cpf UK
         varchar nome
         varchar email UK
         varchar senha_hash
