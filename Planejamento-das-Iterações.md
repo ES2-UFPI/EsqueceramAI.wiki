@@ -180,6 +180,7 @@ Como o escopo final exigia a entrega de **74 pontos** e apenas **25 foram finali
 | Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
 |:---|:---|:---|:---:|:---|:---:|
 | US06 - Configuração do Ambiente [#18](https://github.com/ES2-UFPI/EsqueceramAI/issues/18) | Estruturar o esqueleto inicial do projeto "Esqueceram AI" implementando o conceito de Integração Contínua e garantindo ambientes de publicação funcionais e 100% gratuitos. | [#65](https://github.com/ES2-UFPI/EsqueceramAI/issues/65)(10), [#71](https://github.com/ES2-UFPI/EsqueceramAI/issues/71)(1) | 11 | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] </li></ul> |
+| **Total** | | | **124** |
 ### Burndown
 - 
 
