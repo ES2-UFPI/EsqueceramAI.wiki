@@ -10,8 +10,8 @@
 | 28/10/2026 | 1.0.2 | Sprint 1: Sprint Review. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 29/10/2026 | 1.0.3 | Sprint 1: Sprint Retrospective. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 04/11/2026 | 2.0.0 | Sprint 2: Planejamento da Sprint. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 04/11/2026 | 2.0.1 | Sprint 2: Adicionar issues fora do planejamento. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 04/11/2026 | 2.0.2 | Sprint 2: Definir responsáveis pelas tarefas planejadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 08/11/2026 | 2.0.1 | Sprint 2: Adicionar issues fora do planejamento. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 08/11/2026 | 2.0.2 | Sprint 2: Definir responsáveis pelas tarefas planejadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
 
 # Sprint 1
 
