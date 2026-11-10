@@ -166,13 +166,3 @@ gratuita integrada ao GitHub.
 Parent: definir a história de infraestrutura ou relacionar à história de
 cadastro de itens.
 ```
-
-## História de usuário
-
-Se o time organiza o backlog por comportamento do usuário, a infraestrutura
-deve ser registrada como tarefa técnica, não como uma nova história de usuário.
-Uma história complementar seria:
-
-> Como equipe de desenvolvimento, quero uma infraestrutura gratuita e
-> reproduzível para publicar o MVP e validar o sistema na internet sem
-> depender do computador de um integrante.
