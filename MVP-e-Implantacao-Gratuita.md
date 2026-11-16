@@ -2,64 +2,49 @@
 
 ## Decisão de infraestrutura
 
-O MVP será composto por:
+A aplicação atual é um monólito modular Flask (renderização SSR com templates Jinja2 + API REST) hospedado integralmente de forma gratuita:
 
 | Camada | Serviço |
 |---|---|
-| Frontend | HTML, CSS e JavaScript puro na Vercel Hobby |
-| Backend | Flask + Gunicorn em container Docker no Render Free |
-| Banco | PostgreSQL no Supabase Free |
-| Imagens | Supabase Storage Free |
-| Notificações | Firebase Cloud Messaging, opcional |
-| Código e CI | GitHub e GitHub Actions |
+| Aplicação Web + API | Flask + Gunicorn + Jinja2 em container Docker no Render Free |
+| Banco de Dados | PostgreSQL no Supabase Free |
+| Imagens | Supabase Storage Free (bucket privado `item-images` com fallback em banco) |
+| Notificações por E-mail | SMTP via Brevo Free (porta `2525`) |
+| Análise Visual (IA) | Gemini Vision API (tier gratuito do Google AI Studio) |
+| Código, CI e Agendamento | GitHub e GitHub Actions |
 
-O Docker não é um serviço de hospedagem. Ele empacota a aplicação para que o
-Render consiga executá-la na internet.
+O Docker empacota a aplicação (`Dockerfile` na raiz) para que o Render consiga executá-la na internet.
 
-## Firebase Storage é pago?
+## Por que Supabase Storage e SMTP (Brevo)
 
-Para o estado atual da documentação do Firebase, o Cloud Storage for Firebase
-exige o plano Blaze, que vincula uma conta de faturamento. Portanto, ele não
-atende à regra deste projeto de não utilizar serviços pagos, mesmo que o uso
-seja pequeno.
+- **Supabase Storage Free:** integrado ao mesmo projeto PostgreSQL do Supabase, sem necessidade de conta de faturamento. Quando `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` não estão configuradas, o sistema usa automaticamente o fallback na tabela `item_images`.
+- **Armazenamento local no Render:** não recomendado, pois o filesystem de serviços web gratuitos é efêmero.
+- **SMTP na porta `2525`:** instâncias gratuitas do Render bloqueiam saída nas portas `25`, `465` e `587`, por isso a aplicação utiliza a porta `2525` (aceita pela Brevo).
 
-Por esse motivo, o EsqueceramAI utiliza Supabase Storage. O Firebase Cloud Messaging
-continua como integração opcional para notificações; o cadastro e a busca de
-itens não dependem dele.
-
-Alternativas gratuitas consideradas:
-
-- Supabase Storage Free: escolhido para o MVP, integrado ao Supabase
-  PostgreSQL;
-- Cloudinary Free: alternativa possível, mas adiciona outro provedor;
-- armazenamento local no Render: não recomendado, pois o filesystem de
-  serviços web gratuitos não deve ser tratado como persistente;
-- GitHub Releases ou repositório: inadequado para imagens enviadas por
-  usuários.
-
-O limite, a política de retenção e os termos dos planos gratuitos devem ser
-verificados pela equipe antes da apresentação, pois podem mudar.
-
-## Estrutura criada
+## Estrutura atual
 
 ```text
 EsqueceramAI/
-├── .github/workflows/ci.yml
-├── backend/
-│   ├── app.py
-│   ├── requirements.txt
-│   ├── Dockerfile
-│   ├── .env.example
-│   └── tests/test_app.py
-├── frontend/
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-├── .gitignore
+├── .github/workflows/
+│   ├── ci.yml
+│   └── verificar_itens_vencidos.yml
+├── application/
+│   ├── api/
+│   ├── delivery/
+│   ├── jobs/
+│   ├── repositories/
+│   ├── services/
+│   └── web/
+├── tests/
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yaml
+├── .env.example
 └── render.yaml
 ```
 
-## Rotas do MVP
+## Rotas principais
 
 ### Health check
 
@@ -68,101 +53,24 @@ GET /api/health
 200 {"status": "healthy"}
 ```
 
-O Render utiliza a mesma rota no `render.yaml`. Um monitor externo pode
-consultá-la, mas pings frequentes para evitar o spin down podem contrariar as
-políticas do provedor e não garantem disponibilidade permanente.
-
-### Cadastro
+### Cadastro e listagem
 
 ```text
-POST /api/items
-POST /api/itens
-Content-Type: multipart/form-data
+POST /api/items   (multipart/form-data com foto opcional)
+GET  /api/items
 ```
 
-O backend aceita os campos `tipo_registro`, `descricao`, `categoria`,
-`localizacao`, `data_ocorrencia`, `cor`, `marca`, `modelo` e o arquivo opcional
-`imagem`.
-
-### Listagem
-
-```text
-GET /api/items
-GET /api/itens
-```
-
-O backend mantém as duas grafias durante a transição entre a documentação em
-português e o código.
+*(A camada de compatibilidade `/api/itens` também é mantida em `application/api/mvp.py`.)*
 
 ## Configuração do Render
 
 1. Conecte o repositório GitHub ao Render.
-2. Use o `render.yaml` ou crie um Web Service com Docker.
-3. Configure `DATABASE_URL`, `FRONTEND_ORIGIN`, `SUPABASE_URL`,
-   `SUPABASE_SERVICE_ROLE_KEY` e `SUPABASE_STORAGE_BUCKET` como secrets.
-4. Não publique service role keys, tokens ou credenciais Firebase.
+2. Use o `render.yaml` ou crie um Web Service com Docker na raiz.
+3. Configure `DATABASE_URL`, `SECRET_KEY`, `APP_BASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`, `SMTP_*` e `GEMINI_API_KEY` como variáveis/secrets de ambiente.
+4. Nunca publique service role keys, chaves SMTP ou API keys no repositório.
 5. Aponte o health check para `/api/health`.
-
-O `Dockerfile` usa Gunicorn na porta `10000`, conforme exigido pelo contrato
-de implantação do backend.
-
-## Configuração da Vercel
-
-1. Importe o repositório.
-2. Configure o diretório `frontend`.
-3. Publique como site estático.
-4. Ajuste `API_URL` em `frontend/app.js` para a URL pública do Render.
-5. Configure `FRONTEND_ORIGIN` no Render com a URL final da Vercel.
 
 ## GitHub Actions
 
-O workflow `.github/workflows/ci.yml` instala as dependências do backend e
-executa os testes em cada push para `main`/`dev` e em cada Pull Request.
-Credenciais reais não são necessárias para o teste de health check.
-
-## Texto sugerido para a issue
-
-### Título
-
-`Criar MVP e configurar infraestrutura gratuita do sistema`
-
-### Descrição
-
-```markdown
-## Objetivo
-
-Criar a estrutura inicial funcional do Esqueceram AI e preparar a implantação
-gratuita integrada ao GitHub.
-
-## Escopo
-
-- [ ] Criar o frontend estático em `/frontend`.
-- [ ] Criar o backend Flask em `/backend`.
-- [ ] Implementar `GET /api/health`.
-- [ ] Implementar cadastro e listagem básica de itens.
-- [ ] Persistir itens no PostgreSQL do Supabase.
-- [ ] Configurar upload opcional de imagens no Supabase Storage.
-- [ ] Criar `requirements.txt` e `Dockerfile`.
-- [ ] Configurar execução com Gunicorn na porta 10000.
-- [ ] Criar `.env.example` sem secrets reais.
-- [ ] Criar workflow do GitHub Actions para testes.
-- [ ] Criar configuração `render.yaml`.
-- [ ] Documentar deploy na Vercel e no Render.
-- [ ] Documentar que Firebase Storage não será utilizado no MVP por exigir
-      o plano Blaze.
-
-## Critérios de aceite
-
-- [ ] O workflow do GitHub Actions passa sem banco ou credenciais reais.
-- [ ] `GET /api/health` retorna HTTP 200 e
-      `{"status": "healthy"}`.
-- [ ] O backend inicia com Docker e Gunicorn na porta 10000.
-- [ ] O frontend consegue consultar a API configurando apenas a URL pública.
-- [ ] Secrets não aparecem no repositório.
-- [ ] A documentação descreve os limites e riscos dos planos gratuitos.
-
-## Relações
-
-Parent: definir a história de infraestrutura ou relacionar à história de
-cadastro de itens.
-```
+- `.github/workflows/ci.yml`: executa `pytest` a cada push e Pull Request.
+- `.github/workflows/verificar_itens_vencidos.yml`: executa diariamente a rotina de caducidade de 90 dias (`python -m application.jobs.stale_items`).
