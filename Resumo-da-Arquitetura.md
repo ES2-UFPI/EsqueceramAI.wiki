@@ -15,7 +15,7 @@
 │  Web Views / API Routes (@controller, @login_required)   │
 │                         ↓                                │
 │  Services (item, claim, inventory, matching, retention,  │
-│            storage, auth, stats, delivery)               │
+│            storage, vision, auth, stats, delivery)       │
 │                         ↓                                │
 │  Repositories (items, points, users, engagement,         │
 │                delivery) + atomic()                      │
