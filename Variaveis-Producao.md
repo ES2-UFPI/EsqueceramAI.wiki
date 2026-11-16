@@ -42,4 +42,4 @@ Esta página mapeia as variáveis de ambiente reais usadas pela aplicação (`ap
 | `STORAGE_RETENTION_DAYS` | `90` | Prazo de guarda (em dias) para caducidade automática (US08) | Render / GitHub Actions Secret |
 | `DELIVERY_REQUIRE_CHECKOUT` | `false` | Se `true`, exige termo de retirada concluído antes de marcar item como `DELIVERED` | Render |
 | `GEMINI_API_KEY` | *(opcional)* | Chave da API Gemini Vision para análise visual de fotos no cadastro e matching (US12) | Render (secret) |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Modelo multimodal usado pelo `vision_service.py` | Render / `.env` |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | Modelo multimodal usado pelo `vision_service.py` | Render / `.env` |
