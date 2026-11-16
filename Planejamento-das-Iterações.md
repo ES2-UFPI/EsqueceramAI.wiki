@@ -5,13 +5,14 @@
 # Histórico de revisões deste documento
 | Data | Versão | Descrição | Ator |
 | --- | --- | --- | ---|
-| 14/10/2026 | 1.0.0 | Sprint 1: Criação inicial do planejamento com as funcionalidades de Itens Perdidos e Encontrados. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 27/10/2026 | 1.0.1 | Sprint 1: Adaptação para Sprint Review 1. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 28/10/2026 | 1.0.2 | Sprint 1: Sprint Review. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 29/10/2026 | 1.0.3 | Sprint 1: Sprint Retrospective. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 04/11/2026 | 2.0.0 | Sprint 2: Planejamento da Sprint. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 08/11/2026 | 2.0.1 | Sprint 2: Adicionar issues fora do planejamento. | [Arthur Rabelo](https://github.com/arthurabelo) |
-| 08/11/2026 | 2.0.2 | Sprint 2: Definir responsáveis pelas tarefas planejadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 14/10/2026 | 0.0.1 | Sprint 1: Criação inicial do planejamento com as funcionalidades de Itens Perdidos e Encontrados. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 27/10/2026 | 0.0.2 | Sprint 1: Adaptação para Sprint Review 1. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 28/10/2026 | 0.0.3 | Sprint 1: Sprint Review. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 29/10/2026 | 0.1.0 | Sprint 1: Sprint Retrospective. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 04/11/2026 | 0.1.1 | Sprint 2: Planejamento da Sprint. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 08/11/2026 | 0.1.2 | Sprint 2: Adicionar issues fora do planejamento. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 08/11/2026 | 0.1.3 | Sprint 2: Definir responsáveis pelas tarefas planejadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 16/11/2026 | 0.1.4 | Sprint 2: Preenchimento das Histórias de Usuário implementadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
 
 # Sprint 1
 
@@ -196,7 +197,7 @@ Como o escopo final exigia a entrega de **74 pontos** e apenas **25 foram finali
 | US09 - Notificação de Match [#49](https://github.com/ES2-UFPI/EsqueceramAI/issues/49) | Comparação automática entre perdidos e encontrados e envio idempotente de notificações e e-mail. | [#50](https://github.com/ES2-UFPI/EsqueceramAI/issues/50)(20) | 20 | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] </li></ul> |
 | US10 - Filtros por Localidade [#51](https://github.com/ES2-UFPI/EsqueceramAI/issues/51) | Busca por localidade sem acento e filtro geográfico por raio/proximidade. | [#52](https://github.com/ES2-UFPI/EsqueceramAI/issues/52)(4), [#53](https://github.com/ES2-UFPI/EsqueceramAI/issues/53)(6) | 10 | [Samara Feitosa](https://github.com/SamaraFS-tech) | <ul><li>[x] </li></ul> |
 | US11 - Responsividade Mobile [#95](https://github.com/ES2-UFPI/EsqueceramAI/issues/95) | Adaptação completa das telas, menu retrátil e cards para dispositivos móveis. | [#95](https://github.com/ES2-UFPI/EsqueceramAI/issues/95) | — | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] </li></ul> |
-| US12 - Análise Visual por IA [#115](https://github.com/ES2-UFPI/EsqueceramAI/issues/115) | Análise de fotos via Gemini Vision para preencher campos no cadastro e reforçar o cruzamento no matching. | [#115](https://github.com/ES2-UFPI/EsqueceramAI/issues/115) | — | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] </li></ul> |
+| US12 - Análise Visual por IA [#115](https://github.com/ES2-UFPI/EsqueceramAI/issues/115) | Análise de fotos via Gemini Vision para preencher campos no cadastro e reforçar o cruzamento no matching. | [#115](https://github.com/ES2-UFPI/EsqueceramAI/issues/115) | 15 | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] </li></ul> |
 | Reorganização, Uploads, Identidade Visual e Docs | Limpeza de legado (#94), PDF na entrega (#104), prévia responsiva (#107), ajuste de docs/.env (#109) e logomarca (#111). | [#94](https://github.com/ES2-UFPI/EsqueceramAI/issues/94), [#104](https://github.com/ES2-UFPI/EsqueceramAI/issues/104), [#107](https://github.com/ES2-UFPI/EsqueceramAI/issues/107), [#109](https://github.com/ES2-UFPI/EsqueceramAI/issues/109), [#111](https://github.com/ES2-UFPI/EsqueceramAI/issues/111) | — | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] </li></ul> |
 | **Total** | | | **124** |
 ### Burndown
