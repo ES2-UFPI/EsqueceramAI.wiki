@@ -59,7 +59,8 @@ flowchart TB
 
     subgraph EXTERNAL["Serviços Externos"]
         STORAGE["Supabase Storage"]
-        FCM["Firebase Cloud Messaging"]
+        SMTP["SMTP (Brevo :2525)"]
+        GEMINI["Gemini Vision API"]
     end
 
     U --> WEB
@@ -80,9 +81,9 @@ flowchart TB
     RECOVERY --> REPO
     REPO --> DB
     ITEMS --> STORAGE
+    ITEMS --> GEMINI
     MATCH --> NOTIF
-    NOTIF --> FCM
-    FCM -->|"Push Notification"| WEB
+    NOTIF --> SMTP
 ```
 
 ## 1.3 Camada de Apresentação
@@ -177,17 +178,17 @@ Os módulos internos do backend devem se comunicar por meio de serviços, interf
 
 ## 1.7 Serviços de terceiros
 
-### Firebase Cloud Messaging
+### Notificações por E-mail (SMTP)
 
-O **Firebase Cloud Messaging (FCM)** será utilizado para enviar notificações quando ocorrerem eventos relevantes, principalmente quando um possível match for identificado.
+O envio de e-mails (código de confirmação de retirada e avisos de possível match) utiliza **SMTP via Brevo** na porta `2525`, com fallback para modo `console` em desenvolvimento.
 
 ### Armazenamento de imagens
 
-O **Supabase Storage** será utilizado no MVP para armazenar as fotografias dos itens.
-O PostgreSQL mantém os dados estruturados e o caminho do objeto necessário para
-acessar a imagem. O backend utiliza a Supabase service role key, que não é
-enviada ao navegador. O Firebase Storage fica como alternativa futura, pois
-exige o plano Blaze.
+O **Supabase Storage** é utilizado para armazenar as fotografias dos itens no bucket privado `item-images`. O PostgreSQL mantém os metadados e o `storage_key`. Quando as credenciais do Storage não estão configuradas, o sistema utiliza o fallback em banco de dados (`DATABASE`).
+
+### Análise visual de fotos (IA)
+
+A **Gemini Vision API** é utilizada opcionalmente no cadastro e no cruzamento de itens (`vision_service.py`) para extrair características visuais a partir da fotografia enviada.
 
 ## 1.8 Padrão arquitetural
 
