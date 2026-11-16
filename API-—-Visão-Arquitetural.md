@@ -25,6 +25,7 @@ DELETE /api/items/<id>
 PATCH  /api/items/<id>/inventory       # exclusivo para atendentes/admin: localização física e máquina de estados
 GET    /api/operador/inventario        # busca rápida por código físico, ESQ-XXXXX, ponto e estado
 GET    /api/images/<id>                # requer login; redireciona para URL assinada ou retorna bytes
+POST   /api/vision/analyze             # analisa foto (JPG/PNG/WebP) via Gemini Vision e sugere campos
 ```
 
 *(Também existe a camada de compatibilidade `/api/itens` em `application/api/mvp.py`.)*
