@@ -8,14 +8,19 @@ O detalhamento prioriza os módulos centrais da aplicação e apresenta diagrama
 
 ## 2.2 Padrões de Projeto Utilizados
 
-Foram escolhidos padrões que possuem aplicação direta no sistema.
+Na implementação atual (`application/`), os padrões adotados diretamente no código são:
 
-| Padrão | Onde será aplicado | Justificativa |
+| Padrão | Onde é aplicado | Justificativa |
 |---|---|---|
-| **Abstract Factory** | Criação de diferentes tipos de itens | Centraliza a criação dos objetos e facilita a inclusão de novas categorias |
-| **Observer** | Eventos de Match e notificações | Permite reagir a um match sem acoplar o `MatchService` às ações posteriores |
+| **Repository + Service Layer** | `application/repositories/` e `application/services/` (`application/delivery/`) | Separa regras de negócio das consultas SQLAlchemy e dos controllers HTTP. |
+| **Application Factory** | `application/__init__.py` (`create_app()`) | Centraliza a criação do app Flask, registro dos Blueprints (`api`, `mvp`, `web`, `delivery`) e handlers globais. |
+| **Decorator** | `application/http.py` (`@controller`) e `application/web/views.py` (`@login_required`) | Padroniza tratamento de `ApiError`, respostas JSON e controle de acesso por papel (`USER`, `OPERATOR_POST`, `ADMIN`). |
+| **Unit of Work** | `application/models.py` (`_AtomicSession` + `atomic()`) | Garante transações atômicas ("tudo ou nada") em `retention_service.py` e `delivery/service.py`. |
+| **Strategy / Provider** | `storage_service.py` (`storage_provider()`) e `email_service.py` (`backend_name()`) | Alterna em tempo de execução entre Supabase Storage ou `DATABASE`, e entre `smtp` ou `console`. |
+| **State Machine** | `application/domain.py` (`INVENTORY_TRANSITIONS`) e `inventory_service.py` | Impõe transições válidas no posto (`AWAITING_DROP_OFF` ➔ `STORED` ➔ `DELIVERED` / `DISPOSED`), retornando `409` em transições inválidas. |
+| **Post-Redirect-Get (PRG)** | `application/web/views.py` e `application/delivery/web.py` | Evita reenvio de formulários após `POST` usando `redirect()` (`302`) e `flash()`. |
 
-Outros padrões não serão adicionados apenas para aumentar a quantidade. Novos padrões poderão ser utilizados caso exista necessidade concreta.
+*(Nota: a proposta inicial da Sprint 1 previa `Abstract Factory` por categoria de item e `Observer` com `FCMClient`; na evolução do projeto, as categorias passaram a ser configuradas declarativamente em `domain.CATEGORY_FIELDS` + JSON `attributes`, e as notificações passaram a ser disparadas diretamente por `matching_service.py` + `email_service.py`.)*
 
 ## 2.3 Visão Geral dos Módulos
 
