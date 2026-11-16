@@ -57,16 +57,13 @@ estruturados e o caminho do objeto no bucket, como
 O backend Flask utilizará a Supabase service role key para enviar as imagens.
 Essa chave ficará somente no backend, nunca no navegador. A aplicação deve
 validar tamanho e tipo MIME antes do upload e não deve tornar o bucket inteiro
-público. Para exibir uma imagem, o backend deve fornecer uma URL assinada.
+público. Para exibir uma imagem, o backend fornece uma URL assinada temporária
+ou utiliza o fallback em banco de dados (`DATABASE`) quando as credenciais do
+Storage não estão definidas.
 
-O Firebase Storage não será usado no MVP, porque exige atualmente o plano
-Blaze. O Firebase Cloud Messaging permanece opcional para notificações e não
-é necessário para o funcionamento básico do cadastro.
+## 4.5 E-mail SMTP (Brevo) e Análise Visual (Gemini Vision API)
 
-## 4.5 Firebase Cloud Messaging
-
-O **Firebase Cloud Messaging (FCM)** será utilizado para notificações.
-
-O backend poderá acionar o FCM quando houver um evento relevante, como a identificação de um possível match.
+- **E-mail transacional (Brevo via SMTP porta `2525`):** usado para enviar códigos de confirmação de retirada (US05) e avisos automáticos de correspondência (US09), contornando o bloqueio de portas SMTP padrão no plano gratuito do Render.
+- **Gemini Vision API:** usada opcionalmente via HTTPS (`vision_service.py`) para extrair categoria, cor, marca, resumo e tags visuais das fotos enviadas no cadastro (US12).
 
 ---
