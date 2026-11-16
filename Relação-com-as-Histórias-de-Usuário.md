@@ -41,19 +41,17 @@ Caso seja encontrada uma possível correspondência:
 ```text
 Match identificado
        ↓
-Observer
-       ↓
-FCM
+Notificação na plataforma + E-mail (SMTP)
        ↓
 Joana recebe notificação
        ↓
-Joana confirma propriedade
+Joana confirma propriedade / responde à pergunta-chave
        ↓
 Item = RESERVADO
        ↓
-Retirada no posto
+Retirada no posto (Termo em PDF)
        ↓
-Item = DEVOLVIDO
+Item = ENTREGUE
 ```
 
 Após a recuperação, o módulo de recompensas pode registrar pontos para a pessoa que encontrou o item e, caso implementado, uma recompensa oferecida pelo proprietário.
