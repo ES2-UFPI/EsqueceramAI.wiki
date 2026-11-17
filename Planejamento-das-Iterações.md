@@ -13,6 +13,7 @@
 | 08/11/2026 | 0.1.2 | Sprint 2: Adicionar issues fora do planejamento. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 08/11/2026 | 0.1.3 | Sprint 2: Definir responsáveis pelas tarefas planejadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 16/11/2026 | 0.1.4 | Sprint 2: Preenchimento das Histórias de Usuário implementadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 17/11/2026 | 0.2.0 | Sprint 2: Adição dos gráficos de Burndown/Burnup, observações e Sprint Retrospective. | [Cauã Martins](https://github.com/martincaua) |
 
 # Sprint 1
 
@@ -201,17 +202,36 @@ Como o escopo final exigia a entrega de **74 pontos** e apenas **25 foram finali
 | Reorganização, Uploads, Identidade Visual e Docs | Limpeza de legado (#94), PDF na entrega (#104), prévia responsiva (#107), ajuste de docs/.env (#109) e logomarca (#111). | [#94](https://github.com/ES2-UFPI/EsqueceramAI/issues/94), [#104](https://github.com/ES2-UFPI/EsqueceramAI/issues/104), [#107](https://github.com/ES2-UFPI/EsqueceramAI/issues/107), [#109](https://github.com/ES2-UFPI/EsqueceramAI/issues/109), [#111](https://github.com/ES2-UFPI/EsqueceramAI/issues/111) | — | [Arthur Rabelo](https://github.com/arthurabelo) | <ul><li>[x] </li></ul> |
 | **Total** | | | **124** |
 ### Burndown
-- 
+
+Pontos restantes ao longo da Sprint 2 (05/11 a 17/11/2026). Total de pontos planejados: **113**. Total após adições de escopo: **124** (e inclusão da US12).
+
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/d6c22cf3-0991-4ebc-970f-de1043a3ee5c" />
+
+A **linha ideal** parte de `113 pontos` em `05/11` e decresce linearmente até `0` em `17/11`. A **linha de progresso real (Atual)** mostra um aumento inicial para `124 pontos` em `06/11` devido ao acréscimo de escopo da sprint. Até a 2ª reunião (`10/11`), o ritmo esteve atrás do ideal (`92 pontos` restantes contra `66` esperados), mas entre `10/11` e `12/11` a equipe realizou uma força-tarefa que reduziu o restante de `92` para `28 pontos` — passando **abaixo da linha ideal** (`47 pontos`). A partir de `14/11` (`18 pontos`) e `15/11` (`10 pontos`), o time manteve o ritmo até **zerar as pendências em `16/11`**, um dia antes da entrega oficial em `17/11`.
 
 ---
 
 ### Burnup
--
+
+Pontos entregues vs. escopo total ao longo da Sprint 2 (05/11 a 17/11/2026).
+
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/fc896444-3c18-403a-a7f7-4c82ea51a179" />
+
+O gráfico de **Burnup** evidencia a relação entre o crescimento do escopo durante a iteração e o ritmo de entregas concluídas:
+* **05/11 a 09/11:** período de desenvolvimento base e ajustes iniciais de infraestrutura, com poucas entregas fechadas e aumento de escopo em `06/11`.
+* **10/11 a 12/11:** forte aceleração nas entregas após a 2ª reunião, consolidando US04, US05, US09 e US10 na `dev`.
+* **14/11 a 16/11:** conclusão da US08 (caducidade e descarte), reorganização do repositório (`#94`), responsividade mobile (`#95`), US07 (inventário no posto) e US12 (análise visual por IA), igualando a curva de entrega à linha de escopo total em `16/11` (100% entregue).
 
 ## Sprint Retrospective
 
 ### Problemas
-- 
+- **Concentração de esforço na reta final:** demandas paralelas de outras disciplinas e compromissos externos fizeram com que grande parte das implementações e merges se concentrasse entre `10/11` e `16/11` (muitas vezes no período da madrugada).
+- **Conflitos por reorganização tardia:** a unificação da estrutura na raiz (`#94`), embora necessária para eliminar código legado, gerou conflitos em branches abertas e exigiu retrabalho de sincronização.
+- **Restrições de serviços gratuitos em produção:** o bloqueio das portas SMTP padrão (`25`, `465` e `587`) no Render gratuito e a descontinuação/instabilidade de modelos na API gratuita do Gemini exigiram ajustes e fallbacks de última hora.
+- **Comunicação assíncrona irregular:** dificuldade de retorno rápido de parte da equipe durante o fechamento das últimas PRs.
 
 ### Ações
-- 
+- **Unificação e limpeza arquitetural:** consolidação do projeto em um monólito modular único na raiz (`app.py` + `application/`), eliminando ambiguidade entre pastas antigas.
+- **Qualidade e CI contínuo:** suíte automatizada com `pytest` no GitHub Actions cobrindo regras críticas de negócio, segurança e API (~85% de cobertura), com evidências registradas para todos os integrantes.
+- **Resiliência em integrações externas:** adoção de SMTP na porta `2525` (Brevo), fallback `DATABASE` para imagens caso o Storage não esteja configurado e fallback automático com `thinkingBudget: 0` no `vision_service.py`.
+- **Documentação viva na Wiki:** atualização completa dos diagramas, padrões de projeto, regras de status/caducidade e variáveis de produção antes da apresentação de `17/11/2026`.
