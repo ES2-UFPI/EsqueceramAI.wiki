@@ -43,4 +43,31 @@ AWAITING_DROP_OFF (Aguardando entrega no posto)
 DELIVERED  DISPOSED (Descartado/Doado)
 ```
 
+### Detalhamento dos status públicos e de busca (`Item.status`)
+
+| Status | Quando é definido | Observação / Regra de negócio |
+| :--- | :--- | :--- |
+| `OPEN` | Padrão ao cadastrar qualquer item | Participa da busca pública, do matching e (se `FOUND` em ponto) da contagem de 90 dias. |
+| `RESERVED` | Ao confirmar uma correspondência (`decide_match`) | Indica retirada combinada com provável dono. **Não** expira automaticamente na rotina de 90 dias. |
+| `RETURNED` | Marcação manual de devolução (`PATCH /api/items/<id>`) | Status final para itens devolvidos fora do termo presencial. |
+| `DELIVERED` | Exclusivo ao concluir entrega com termo PDF (`/painel/entregas/nova`) | Alteração manual via API retorna `409`. Sincroniza `inventory_status = DELIVERED`. |
+| `ARCHIVED` | Arquivamento manual ou ao concluir descarte (`DISPOSED`) | Sai da listagem pública e do matching. |
+| `AVAILABLE_FOR_DISPOSAL` | Rotina diária `stale_items` (após 90 dias) ou ajuste manual | Visível em `/painel/descarte` com registro de auditoria em `item_events`. |
+
+### Critérios exatos da caducidade / painel de descarte (US08)
+
+Um item só entra no painel `/painel/descarte` e na rotina `python -m application.jobs.stale_items` quando **todas** estas condições são verdadeiras simultaneamente:
+
+1. `type = 'FOUND'` (itens `LOST` não ocupam espaço físico no posto);
+2. `status IN ('OPEN', 'AVAILABLE_FOR_DISPOSAL')` (itens `RESERVED`, `RETURNED`, `DELIVERED` ou `ARCHIVED` não entram);
+3. `point_id` vinculado a um ponto de coleta válido;
+4. `is_demo = false` (itens demonstrativos são ignorados);
+5. `created_at < now - STORAGE_RETENTION_DAYS` (padrão: mais de 90 dias);
+6. Sem reivindicação ativa em `item_claims` (`status != 'BLOCKED'`). Reivindicações `PENDING` ou `VERIFIED` protegem o item contra descarte.
+
+### Sincronização com o pipeline físico do posto (`Item.inventory_status`)
+
+- Ao concluir uma entrega em `/painel/entregas/nova`, `change_item_status()` atualiza tanto `Item.status = DELIVERED` quanto `Item.inventory_status = DELIVERED`.
+- Ao mover um item para `DISPOSED` no painel do posto (`/painel/operador`), `inventory_service.py` também arquiva o registro (`Item.status = ARCHIVED`) para removê-lo da busca pública.
+
 ---
