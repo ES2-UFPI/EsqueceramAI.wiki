@@ -426,33 +426,33 @@ O cenário representa o processo em que uma pessoa registra um item encontrado (
 sequenceDiagram
     actor Encontrador
     actor Proprietario
-    participant Web as Aplicação Web
-    participant API as Routes (/api/items)
-    participant ItemService as item_service
-    participant Vision as vision_service (Gemini)
-    participant MatchService as matching_service
-    participant Repo as repositories/items
+    participant Web as Aplicacao Web
+    participant API as Routes API
+    participant ItemService as ItemService
+    participant Vision as VisionService
+    participant MatchService as MatchingService
+    participant Repo as ItemRepository
     participant DB as PostgreSQL
     participant Storage as Supabase Storage
-    participant Email as email_service (SMTP)
+    participant Email as EmailService
 
     Encontrador->>Web: Cadastra item encontrado + foto
-    Web->>API: POST /api/items (multipart)
-    API->>ItemService: create_item_from_form()
-    ItemService->>Storage: store_item_image()
+    Web->>API: POST /api/items
+    API->>ItemService: create_item_from_form
+    ItemService->>Storage: store_item_image
     opt GEMINI_API_KEY configurada
-        ItemService->>Vision: analyze_item_image()
-        Vision-->>ItemService: ai_visual (categoria, cor, marca, tags, resumo)
+        ItemService->>Vision: analyze_item_image
+        Vision-->>ItemService: ai_visual
     end
-    ItemService->>Repo: create_item() / update_item(ai_visual)
-    Repo->>DB: INSERT/UPDATE items
-    ItemService->>MatchService: generate_matches_for_item()
-    MatchService->>MatchService: score_pair() (texto + aiVisual)
+    ItemService->>Repo: create_item / update_item
+    Repo->>DB: INSERT e UPDATE items
+    ItemService->>MatchService: generate_matches_for_item
+    MatchService->>MatchService: score_pair texto + aiVisual
 
     alt Match com score >= 75%
-        MatchService->>DB: upsert_match() + notificação
-        MatchService->>Email: send_match_notification()
-        Email-->>Proprietario: E-mail de possível correspondência
+        MatchService->>DB: upsert_match + notificacao
+        MatchService->>Email: send_match_notification
+        Email-->>Proprietario: E-mail de possivel correspondencia
     end
 ```
 
