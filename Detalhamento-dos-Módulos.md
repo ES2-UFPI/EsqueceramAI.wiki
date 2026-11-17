@@ -420,56 +420,59 @@ FCM            Pontos          Histórico
 
 ## 2.13 Diagrama de Sequência — Identificação de Match
 
-O cenário representa o processo em que uma pessoa registra um item encontrado e o sistema verifica possíveis itens perdidos compatíveis.
+O cenário representa o processo em que uma pessoa registra um item encontrado (com ou sem foto) e o sistema analisa a imagem com IA, salva o item e verifica possíveis itens perdidos compatíveis.
 
 ```mermaid
 sequenceDiagram
     actor Encontrador
     actor Proprietario
     participant Web as Aplicação Web
-    participant API as ItemController
-    participant ItemService as ItemService
-    participant MatchService as MatchService
-    participant Repo as ItemRepository
+    participant API as Routes (/api/items)
+    participant ItemService as item_service
+    participant Vision as vision_service (Gemini)
+    participant MatchService as matching_service
+    participant Repo as repositories/items
     participant DB as PostgreSQL
     participant Storage as Supabase Storage
-    participant Observer as NotificationObserver
-    participant FCM as Firebase FCM
+    participant Email as email_service (SMTP)
 
-    Encontrador->>Web: Cadastra item encontrado
-    Web->>API: POST /api/itens
-    API->>ItemService: registrarItem(dados)
-    ItemService->>Storage: upload da fotografia (se informada)
-    Storage-->>ItemService: storage_path
-    ItemService->>Repo: salvar(item)
-    Repo->>DB: INSERT item
-    DB-->>Repo: Item salvo
-    Repo-->>ItemService: Item
-    ItemService->>MatchService: procurarMatches(item)
-    MatchService->>Repo: buscarItensPerdidos()
-    Repo->>DB: SELECT candidatos
-    DB-->>Repo: Lista de candidatos
-    Repo-->>MatchService: Candidatos
-    MatchService->>MatchService: calcularScore()
-
-    alt Match encontrado
-        MatchService->>Repo: salvarMatch()
-        Repo->>DB: INSERT match
-        MatchService->>Observer: MatchIdentificado
-        Observer->>FCM: enviarNotificacao()
-        FCM-->>Proprietario: Nova possível correspondência
-    else Nenhum match
-        MatchService-->>ItemService: Nenhuma correspondência
+    Encontrador->>Web: Cadastra item encontrado + foto
+    Web->>API: POST /api/items (multipart)
+    API->>ItemService: create_item_from_form()
+    ItemService->>Storage: store_item_image()
+    opt GEMINI_API_KEY configurada
+        ItemService->>Vision: analyze_item_image()
+        Vision-->>ItemService: ai_visual (categoria, cor, marca, tags, resumo)
     end
+    ItemService->>Repo: create_item() / update_item(ai_visual)
+    Repo->>DB: INSERT/UPDATE items
+    ItemService->>MatchService: generate_matches_for_item()
+    MatchService->>MatchService: score_pair() (texto + aiVisual)
 
-    ItemService-->>API: Resultado
-    API-->>Web: JSON
-
-    Proprietario->>Web: Confirma propriedade
-    Web->>API: POST /api/matches/{id}/confirmar
-    API->>MatchService: confirmarMatch(id)
-    MatchService->>Repo: reservarItem(id)
-    Repo->>DB: UPDATE status = RESERVADO
+    alt Match com score >= 75%
+        MatchService->>DB: upsert_match() + notificação
+        MatchService->>Email: send_match_notification()
+        Email-->>Proprietario: E-mail de possível correspondência
+    end
 ```
+
+## 2.14 Módulo de Análise Visual por IA (`vision_service.py` — US12)
+
+### Descrição
+
+Responsável por analisar fotografias enviadas pelos usuários usando a API multimodal do **Google Gemini Vision** (`application/services/vision_service.py`), sem dependências pesadas no servidor (requisições HTTPS via `urllib.request`).
+
+### Como funciona na prática
+
+1. **Preenchimento assistido no cadastro (`POST /api/vision/analyze`):**
+   - No formulário `/painel/itens/novo` (com captura pela câmera ou upload de arquivo), o usuário pode clicar em **✨ Preencher campos com IA pela foto**.
+   - O `vision_service.py` envia a imagem em base64 pedindo resposta estruturada em JSON (`category`, `title`, `description`, `color`, `brand`, `model`, `visualTags`, `visualSummary`).
+   - Os campos sugeridos são preenchidos automaticamente no formulário para agilizar o registro.
+2. **Persistência e cruzamento no matching (`item_service.py` + `matching_service.py`):**
+   - Ao publicar um item com foto (quando `GEMINI_API_KEY` está ativa), o resultado estruturado fica salvo na coluna `items.ai_visual`.
+   - O `score_pair()` cruza as tags e o resumo visual da foto entre dois registros (**foto × foto**, até `+14` pontos) e também compara a análise da foto com a descrição textual do outro registro (**foto × descrição**, até `+10` pontos).
+3. **Baixa latência, custo zero e resiliência:**
+   - Usa por padrão `gemini-3.8-flash-lite` com `thinkingBudget: 0`, `maxOutputTokens: 300` e timeout de `8s` por tentativa.
+   - Em erros `404`, `429`, `503` ou timeout, tenta automaticamente modelos alternativos (e consulta `/v1beta/models` se necessário). Se a chave não estiver configurada, o sistema opera normalmente apenas com o matching determinístico.
 
 ---
