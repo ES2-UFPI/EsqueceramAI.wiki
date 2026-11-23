@@ -14,7 +14,7 @@
 | 08/11/2026 | 0.1.3 | Sprint 2: Definir responsáveis pelas tarefas planejadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 16/11/2026 | 0.1.4 | Sprint 2: Preenchimento das Histórias de Usuário implementadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 17/11/2026 | 0.2.0 | Sprint 2: Adição dos gráficos de Burndown/Burnup, observações e Sprint Retrospective. | [Cauã Martins](https://github.com/martincaua) |
-| 23/11/2026 | 0.2.1 | Alinhamento da documentação à branch `dev` (rotas, ER, variáveis), roteiro de demonstração e correção dos testes de seed. | [Arthur Rabelo](https://github.com/arthurabelo) |
+| 23/11/2026 | 0.2.1 | rotas, ER, variáveis, roteiro de demonstração e correção dos testes de seed. | [Arthur Rabelo](https://github.com/arthurabelo) |
 
 # Sprint 1
 
