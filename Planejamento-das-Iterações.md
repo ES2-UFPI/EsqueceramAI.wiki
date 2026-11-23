@@ -14,6 +14,7 @@
 | 08/11/2026 | 0.1.3 | Sprint 2: Definir responsáveis pelas tarefas planejadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 16/11/2026 | 0.1.4 | Sprint 2: Preenchimento das Histórias de Usuário implementadas. | [Arthur Rabelo](https://github.com/arthurabelo) |
 | 17/11/2026 | 0.2.0 | Sprint 2: Adição dos gráficos de Burndown/Burnup, observações e Sprint Retrospective. | [Cauã Martins](https://github.com/martincaua) |
+| 23/11/2026 | 0.2.1 | Alinhamento da documentação à branch `dev` (rotas, ER, variáveis), roteiro de demonstração e correção dos testes de seed. | [Arthur Rabelo](https://github.com/arthurabelo) |
 
 # Sprint 1
 
@@ -232,6 +233,6 @@ O gráfico de **Burnup** evidencia a relação entre o crescimento do escopo dur
 
 ### Ações
 - **Unificação e limpeza arquitetural:** consolidação do projeto em um monólito modular único na raiz (`app.py` + `application/`), eliminando ambiguidade entre pastas antigas.
-- **Qualidade e CI contínuo:** suíte automatizada com `pytest` no GitHub Actions cobrindo regras críticas de negócio, segurança e API (~85% de cobertura), com evidências registradas para todos os integrantes.
+- **Qualidade e CI contínuo:** suíte automatizada com `pytest` no GitHub Actions cobrindo regras críticas de negócio, segurança e API (~88% de cobertura), com evidências registradas para todos os integrantes.
 - **Resiliência em integrações externas:** adoção de SMTP na porta `2525` (Brevo), fallback `DATABASE` para imagens caso o Storage não esteja configurado e fallback automático com `thinkingBudget: 0` no `vision_service.py`.
 - **Documentação viva na Wiki:** atualização completa dos diagramas, padrões de projeto, regras de status/caducidade e variáveis de produção antes da apresentação de `17/11/2026`.

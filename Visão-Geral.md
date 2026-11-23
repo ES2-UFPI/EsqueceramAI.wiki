@@ -159,22 +159,22 @@ Exemplo:
 ```text
 Aplicação Web
       |
-      | POST /api/itens
+      | POST /api/items
       | multipart/form-data
       v
-ItemController
+Blueprint / Controller (@controller — application/api/routes.py)
       |
       v
-ItemService
+ItemService (application/services/item_service.py)
       |
       v
-ItemRepository
+ItemRepository (application/repositories/items.py)
       |
       v
-PostgreSQL
+PostgreSQL (SQLAlchemy)
 ```
 
-Os módulos internos do backend devem se comunicar por meio de serviços, interfaces e eventos quando necessário, evitando dependência direta entre detalhes de implementação.
+Os módulos internos do backend se comunicam por meio de serviços e repositórios. A listagem pública de itens usa `GET /api/items`; a camada de compatibilidade `/api/itens` (nomes em português) permanece em `application/api/mvp.py` para os contratos antigos.
 
 ## 1.7 Serviços de terceiros
 

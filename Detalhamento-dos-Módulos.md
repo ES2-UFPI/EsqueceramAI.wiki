@@ -255,42 +255,42 @@ classDiagram
 
 ### Descrição
 
-Responsável por informar os usuários sobre eventos relevantes. A entrega será realizada pelo **Firebase Cloud Messaging**.
+Informa os usuários sobre eventos relevantes por **dois canais**: notificação interna na plataforma (tabela `notifications`, exibida em `/painel/notificacoes`) e **e-mail via SMTP** (`application/delivery/email_service.py`). A proposta inicial de usar Firebase Cloud Messaging foi descartada; o envio por e-mail foi escolhido por ser gratuito no tier usado (Brevo na porta 2525).
 
 ### Funcionalidades
 
-- enviar notificação de possível match;
-- informar alterações relevantes na recuperação;
-- informar eventos relacionados ao item;
-- manter dados necessários para o envio;
-- integrar com o FCM.
+- avisar sobre possível correspondência (match);
+- informar atualizações de recuperação/entrega e mudanças de estado do item;
+- controlar leitura (individual e "marcar todas") via `PATCH /api/notifications`;
+- registrar o envio de e-mail de match de forma **idempotente** na tabela `match_notifications` (`UNIQUE (match_id, user_id, channel)`) para não duplicar mensagens.
 
 ### Classes principais
 
-`NotificacaoService`, `NotificationObserver` e `FCMClient`.
+`matching_service.py` (dispara os avisos quando o score cruza `MATCH_NOTIFY_THRESHOLD`, padrão 75), `email_service.py` (backend `smtp` ou `console`), `Notification` / `MatchNotification` (`application/models.py`).
 
-O módulo funciona como observador dos eventos de Match. O `MatchService` não precisa conhecer os detalhes de envio.
+### Como o match notifica
+
+O `matching_service.py` chama diretamente o `email_service` e grava as notificações internas — não há a classe `Observer`/`FCMClient` prevista no desenho original (ver nota em [2.2](#22-padrões-de-projeto-utilizados)). Em desenvolvimento, `EMAIL_BACKEND=console` imprime a mensagem no log sem bloquear o fluxo.
 
 ## 2.9 Módulo de Postos de Coleta
 
 ### Descrição
 
-Representa os locais físicos onde itens encontrados podem ser entregues e posteriormente retirados pelos proprietários.
+Representa os locais físicos onde itens encontrados são entregues e posteriormente retirados. Cada ponto tem nome, prédio/referência, horário, contato e coordenadas (usadas nos filtros por proximidade da US10).
 
 ### Funcionalidades
 
-- cadastrar posto;
-- consultar postos;
-- exibir localização;
-- associar item ao posto;
-- registrar recebimento;
-- registrar retirada.
+- cadastrar ponto (`POST /api/points`, admin/atendente);
+- consultar e listar pontos;
+- **editar** um ponto (`PATCH /api/points` com o `id` no corpo — recurso adicionado para a Sprint II);
+- associar item encontrado ao ponto;
+- registrar recebimento, retirada e descarte via inventário do posto.
 
 ### Classes principais
 
-`PostoColeta`, `PostoColetaService`, `PostoColetaController` e `PostoColetaRepository`.
+`CollectionPoint` (`application/models.py`), `application/repositories/points.py`, views em `/painel/pontos` e `/painel/operador`.
 
-Os itens não precisam ficar expostos fisicamente ao público no posto. O sistema utiliza os registros cadastrados para controlar o fluxo de entrega e retirada.
+Os itens não ficam expostos ao público no posto; o sistema usa os registros para controlar o fluxo físico (`Item.inventory_status` + `Item.storage_location`).
 
 ## 2.10 Módulo de Recompensas
 
@@ -418,6 +418,8 @@ FCM            Pontos          Histórico
 - facilita integrações externas;
 - melhora a extensibilidade do Match.
 
+> **Estado na entrega (Sprint II):** o padrão Observer **não** foi implementado literalmente. Para manter o escopo enxuto, o `matching_service.py` executa as reações do match de forma direta e sequencial: grava a notificação interna, dispara o e-mail idempotente (`match_notifications`) e delega a pontuação ao fluxo de entrega. O diagrama acima permanece como **desenho-alvo**: se novas reações ao match forem necessárias, a extração para observadores é o próximo passo natural. As reações efetivamente implementadas estão descritas em 2.8 e no diagrama de sequência seguinte.
+
 ## 2.13 Diagrama de Sequência — Identificação de Match
 
 O cenário representa o processo em que uma pessoa registra um item encontrado (com ou sem foto) e o sistema analisa a imagem com IA, salva o item e verifica possíveis itens perdidos compatíveis.
@@ -475,4 +477,58 @@ Responsável por analisar fotografias enviadas pelos usuários usando a API mult
    - Usa por padrão `gemini-3.8-flash-lite` com `thinkingBudget: 0`, `maxOutputTokens: 300` e timeout de `8s` por tentativa.
    - Em erros `404`, `429`, `503` ou timeout, tenta automaticamente modelos alternativos (e consulta `/v1beta/models` se necessário). Se a chave não estiver configurada, o sistema opera normalmente apenas com o matching determinístico.
 
+## 2.15 Módulo de Entrega com Respaldo Legal (`application/delivery/` — US05)
+
+### Descrição
+
+Pacote autocontido (tabelas e rotas próprias) que registra a **retirada presencial** de um item no posto e emite um **termo em PDF** com CPF mascarado, matrícula do atendente e código de integridade. Não altera as regras de itens, matches ou notificações já existentes.
+
+### Fluxo
+
+```text
+Atendente abre /painel/entregas/nova?item=<id>
+        ↓
+Item + nome + CPF + e-mail do retirante + documento (JPG/PNG/WebP/PDF)
+        ↓
+Entrega PENDING + código de 6 dígitos enviado por e-mail (válido por 15 min)
+        ↓
+Retirante informa o código ao atendente (até 5 tentativas)
+        ↓
+Termo em PDF gravado uma vez + item marcado como DELIVERED
+```
+
+### Garantias
+
+- **CPF nunca em claro:** guarda-se apenas `recipient_cpf_masked` (`***.982.247-**`) e `recipient_cpf_hash` (HMAC), usado em contestações (`POST /api/deliveries/<id>/verify`).
+- **Código idempotente e expirável:** só o HMAC do código é persistido; até 3 reenvios com intervalo de 60 s (tabela `deliveries`).
+- **Termo imutável:** `delivery_receipts` é gravado uma única vez com `verification_code` + `sha256`; os dados de item/ponto/atendente são copiados para a entrega, então o termo sobrevive à exclusão do item.
+- **Documento protegido:** validado pela assinatura binária (`sniff_mime`) e servido apenas a quem tem acesso à entrega.
+
+### Classes principais
+
+`application/delivery/service.py`, `repository.py`, `documents.py`, `cpf.py`, `receipt.py`, `security.py`, `email_service.py`; modelos `Delivery`, `DeliveryDocument`, `DeliveryReceipt`, `DeliveryEvent`, `AttendantProfile`.
+
+### Configuração
+
+`SECRET_KEY` / `DELIVERY_HMAC_KEY` (assinatura), `SMTP_*` (envio do código) e `DELIVERY_REQUIRE_CHECKOUT` (`true` exige termo antes de marcar item de ponto como `DELIVERED`). Sem `SMTP_HOST`, o e-mail vai para o console (modo desenvolvimento).
+
+## 2.16 Módulo de Administração, Logs e Painel de IA
+
+### Descrição
+
+Área restrita a `ADMIN` que reúne gestão de usuários, **auditoria global** e o painel de controle da IA.
+
+### Funcionalidades
+
+- **Usuários** (`GET/PATCH /api/admin/users`): alterar papel e ativar/desativar contas, com proteção para o próprio administrador.
+- **Logs e auditoria** (`/painel/admin/logs`): registra as ações do sistema em `audit_service.record_audit_log()` com categoria, título, corpo e link, e permite filtrar (recurso da Sprint II).
+- **Painel de IA** (`/painel/admin/ia`): mostra se `GEMINI_API_KEY` está configurada, qual modelo padrão está em uso e permite disparar o diagnóstico. Ajustes técnicos em `ai_admin_service.py`.
+- **Diagnóstico de Storage** (`GET /api/health/storage`): confirma provider, bucket, se as chaves estão configuradas e se o bucket existe/é privado.
+
+### Classes principais
+
+`application/services/audit_service.py`, `ai_admin_service.py`, `stats_service.py`; views em `/painel/admin`, `/painel/admin/logs`, `/painel/admin/ia`.
+
 ---
+
+Voltar para [Home](Home).

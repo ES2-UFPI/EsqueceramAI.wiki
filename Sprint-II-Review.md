@@ -7,19 +7,26 @@ US06 (infra/CI).
 - Entregue: 100% do planejado concluído, além de entregas extras de valor direto ao usuário: US11 (Responsividade
 Mobile), US12 (Análise visual de fotos por IA + câmera), #94 (Reorganização na raiz), #104/#107 (Upload e prévia de
 PDF na entrega) e #111 (Logomarca oficial).
-- Qualidade: CI no GitHub Actions rodando pytest com ~85% de cobertura e evidências de testes registradas na Wiki
+- Qualidade: CI no GitHub Actions rodando pytest com **~88% de cobertura** e evidências de testes registradas na Wiki
 para todos os 4 integrantes.
+
+> **Roteiro completo com checklist, plano B e correções de última hora: [Roteiro de Demonstração](Roteiro-de-Demonstracao).**
+
 ──────
 ### 2. Demonstração ao Vivo (do mais importante ao menos importante)
 
-│ Contas demo (senha padrão esqueceram123):
-│ carlos@ufpi.edu.br (achou o item) · ana@ufpi.edu.br (perdeu o item) · operador@ufpi.edu.br (atendente do posto)
+│ Contas demo (senha padrão esqueceram123), também com login de 1 clique em /entrar:
+│ ana@ufpi.edu.br (perdeu o item) · carlos@ufpi.edu.br (achou o item) · operador@ufpi.edu.br (atendente)
+│ admin@ufpi.edu.br (administração, logs e painel de IA)
 
 1. US04 — Validação de Posse por Pergunta-Chave e Detalhe Oculto (30 pts)
 - Valor: impede que terceiros reivindiquem objetos que não são seus.
 - Como demonstrar: acesse https://esqueceramai.onrender.com/itens/31 como ana@ufpi.edu.br → mostre que o detalhe
 confidencial fica oculto, erre uma resposta para mostrar o contador de tentativas (bloqueia após 3 erros) e
-depois valide com UFPI.
+depois valide com a **resposta correta da pergunta-chave**.
+- ⚠️ **A pergunta do item #31 é "Qual é o adesivo colado na base da garrafa?" — "UFPI" NÃO é a resposta.**
+Confirme a resposta certa (ou redefina a pergunta em `/painel/itens/31/editar` como o dono `carlos`/admin) antes
+da apresentação. Ver [Roteiro de Demonstração](Roteiro-de-Demonstracao#4-correções-de-última-hora-se-precisar).
 2. US05 — Termo de Retirada com CPF, Documento e Código por E-mail (25 pts)
 - Valor: dá respaldo legal ao posto de coleta e ao retirante na entrega presencial.
 - Como demonstrar: logado como operador@ufpi.edu.br, abra https://esqueceramai.onrender.
@@ -38,9 +45,7 @@ csv e o workflow agendado verificar_itens_vencidos.yml no GitHub Actions (que mu
 AVAILABLE_FOR_DISPOSAL e grava evento de auditoria).
 5. US07 — Controle de Inventário e Localização Física no Posto (10 pts)
 - Valor: permite ao atendente localizar o pacote físico em segundos na prateleira/gaveta.
-- Como demonstrar: em /painel/operador, busque por Prateleira B2, mostre que o código interno é exclusivo para
-atendentes, exiba a máquina de estados (Aguardando entrega ➔ Armazenado ➔ Entregue / Descartado/Doado) e abra a
-etiqueta imprimível em https://esqueceramai.onrender.com/painel/itens/31/etiqueta.
+- Como demonstrar: em /painel/operador, busque pelo **código físico (ESQ-XXXXX)** ou pela prateleira/gaveta, mostre que o código interno é exclusivo para atendentes, exiba a máquina de estados (Aguardando entrega ➔ Armazenado ➔ Entregue / Descartado/Doado) e abra a etiqueta imprimível em https://esqueceramai.onrender.com/painel/itens/31/etiqueta.
 6. US10 — Filtros por Localidade e Proximidade (10 pts)
 - Valor: facilita encontrar objetos perdidos em um prédio ou raio específico do campus.
 - Como demonstrar: em /itens, filtre por localidade (ignorando acentos, ex.: biblioteca) e por raio de

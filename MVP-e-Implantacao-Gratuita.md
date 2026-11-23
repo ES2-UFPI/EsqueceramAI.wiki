@@ -72,5 +72,11 @@ GET  /api/items
 
 ## GitHub Actions
 
-- `.github/workflows/ci.yml`: executa `pytest` a cada push e Pull Request.
+- `.github/workflows/ci.yml`: valida a sintaxe do Python, roda os testes básicos (`tests/test_app.py`), os testes de JavaScript do frontend (`node --test`) e o lint de YAML em cada push/PR para `main`/`dev`.
+- `.github/workflows/pytest.yml` (**Backend TDD Tests**): sobe um PostgreSQL 16 de serviço e roda a suíte completa com cobertura (`pytest --cov=application`). É o job de qualidade principal.
 - `.github/workflows/verificar_itens_vencidos.yml`: executa diariamente a rotina de caducidade de 90 dias (`python -m application.jobs.stale_items`).
+- `.github/workflows/stale-items.yml`: variante da rotina diária, só roda quando a variável de repositório `ENABLE_STALE_ITEMS_CRON` é `true` (ou por disparo manual).
+
+### Estado atual do CI
+
+Todos os jobs devem passar em `dev`. O último push que introduziu o 4º login de demonstração (`arthur`) deixou **3 testes desatualizados** em `tests/application/test_seed_order.py` (a contagem de usuários no seed mudou de 7 para 8). Ver [Roteiro de Demonstração](Roteiro-de-Demonstracao) para o plano da apresentação; a correção desses testes é uma pendência técnica registrada.
