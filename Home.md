@@ -10,7 +10,7 @@ Esqueceram AI é uma plataforma inteligente para registro, busca e recuperação
 
 **🔗 Aplicação em produção:** <https://esqueceramai.onrender.com>
 
-## Por onde começar
+## Guia rápido
 
 | Se você quer… | Vá para |
 | :--- | :--- |
