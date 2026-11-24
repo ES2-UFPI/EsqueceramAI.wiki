@@ -1,6 +1,6 @@
 # Roteiro de Demonstração (Protótipo)
 
-Checklist para apresentar o protótipo ao vivo. Montado para a apresentação de **24/11/2026**, com acesso pela **conta real do Arthur (ou do Cauã)** — necessário para que o **envio de e-mail** funcione de verdade — mais uma conta de **comunidade**, uma de **operador de ponto** e a de **administrador**.
+Checklist para apresentar o protótipo ao vivo em **24/11/2026**, utilizando as 4 contas ativas de acesso rápido (`users.demo = true` no Supabase): **Samara Feitosa** (Comunidade), **Cauã Martins** (Comunidade), **Kauan Francisco** (Operador de ponto) e **Arthur Rabelo de Carvalho** (Administrador).
 
 - **Aplicação:** <https://esqueceramai.onrender.com>
 - **Senha padrão das contas demo:** `esqueceram123`
@@ -11,19 +11,18 @@ Checklist para apresentar o protótipo ao vivo. Montado para a apresentação de
 
 ## 0. Quais contas usar
 
-| Papel na demo | Conta | Senha | Como entrar | Observação |
+| Papel na demo | Nome no `/entrar` | E-mail | Papel no sistema | Observação |
 | :--- | :--- | :--- | :--- | :--- |
-| **Você (apresentador)** | `rabeloarthur13@gmail.com` | `esqueceram123` | login normal **ou** botão "Arthur" em `/entrar` | É a sua conta **real**: o e-mail de match chega na sua caixa. |
-| **Cauã** (se o notebook for o dele) | `martincaua443@gmail.com` | *a senha que o Cauã cadastrou* | login normal | **Não é** a senha demo — confirme com ele antes. |
-| **Comunidade** (dono do item reivindicado) | `maria@ufpi.edu.br` | `esqueceram123` | login normal ou 1 clique | Tem itens e não é staff. `joao@` e `lucas@` também servem. |
-| **Operador de ponto** | `operador@ufpi.edu.br` | `esqueceram123` | botão "Renata" em `/entrar` | Acesso a `/painel/operador`, `/painel/descarte`, `/painel/entregas`. |
-| **Administrador** | `admin@ufpi.edu.br` | `esqueceram123` | botão "Marcos" em `/entrar` | `/painel/admin`, `/painel/admin/logs`, `/painel/admin/ia`. |
+| **Comunidade (1)** | Samara Feitosa | `samarafeitosa3632@gmail.com` | `USER` | Conta real da Samara; ideal para validar posse e testar match como comunidade. |
+| **Comunidade (2)** | Cauã Martins | `martincaua443@gmail.com` | `USER` | Conta real do Cauã; ideal para o outro lado (perdido/encontrado). |
+| **Operador de ponto** | Kauan Francisco | `esqueceramai@gmail.com` | `OPERATOR_POST` | Acesso a `/painel/operador`, `/painel/descarte`, `/painel/entregas` (inclusive termo de retirada sem ponto). |
+| **Administrador (você)** | Arthur Rabelo de Carvalho | `rabeloarthur13@gmail.com` | `ADMIN` | Conta real do Arthur (recebe e-mails de match) + acesso total a `/painel/admin`, `/painel/admin/logs` (com IP) e `/painel/admin/ia`. |
 
-> ⚠️ **A conta de login rápido "Ana"/"Carlos" usa e-mail fictício** (`@ufpi.edu.br`), então **não recebe e-mail de verdade**. Para a parte de e-mail, use a sua conta real (Arthur/Cauã).
+> 💡 Todas as 4 contas usam e-mails reais e aparecem automaticamente no acesso rápido de `/entrar` porque estão marcadas com `demo = true` na tabela `users`.
 
 ### Duas particularidades da sua conta que mudam o roteiro
 
-1. **Você não pode reivindicar os próprios itens** (o sistema recusa com "Você registrou este item"). Os itens #31 e #25, que têm pergunta-chave, pertencem a **outras** contas — então a validação de posse é feita com a **conta de comunidade**, não com a sua.
+1. **Você não pode reivindicar os próprios itens** (o sistema recusa com "Você registrou este item"). Para demonstrar a pergunta-chave (US04), use a conta **Samara Feitosa** (ou **Cauã Martins**) em um item que pertença a outro usuário.
 2. **Ative as notificações push** uma vez na sua conta (ver seção 4) para ela aparecer no roteiro.
 
 ---
@@ -31,13 +30,13 @@ Checklist para apresentar o protótipo ao vivo. Montado para a apresentação de
 ## 1. Antes da apresentação (véspera e minutos antes)
 
 - [ ] Abrir <https://esqueceramai.onrender.com/api/health> e confirmar `{"status":"healthy"}` (acorda o serviço).
-- [ ] Confirmar que **as contas que você vai usar** abrem: Arthur, Cauã (se aplicável), `maria`, `operador`, `admin`.
+- [ ] Confirmar que os 4 botões aparecem em `/entrar` (**Samara Feitosa**, **Kauan Francisco**, **Arthur Rabelo de Carvalho**, **Cauã Martins**) e abrem normalmente.
 - [ ] Abrir as telas principais uma vez: `/itens`, `/painel`, `/painel/operador`, `/painel/descarte`, `/painel/entregas`, `/painel/matches`, `/painel/admin/logs`, `/painel/admin/ia`.
 - [ ] Em `/painel/admin/ia`, confirmar que o Gemini aparece com **Sucesso** (o botão ✨ depende disso).
 - [ ] Abas do navegador já abertas (uma por conta) e zoom em 100%.
 - [ ] Ter uma **foto de um objeto salva** no computador e um **documento em imagem ou PDF** para a entrega.
 - [ ] Ter um **CPF válido** à mão para a entrega (o sistema valida os dígitos verificadores; use um gerador de CPF de teste).
-- [ ] **E-mail aberto e logado** (Gmail do Arthur, ou do Cauã) para mostrar o recebimento ao vivo.
+- [ ] **E-mail aberto e logado** (Gmail do Arthur) para mostrar o recebimento ao vivo.
 
 ---
 
@@ -45,77 +44,74 @@ Checklist para apresentar o protótipo ao vivo. Montado para a apresentação de
 
 | # | História | Conta | O que mostrar | Caminho |
 | :-- | :--- | :--- | :--- | :--- |
-| 1 | US04 — Posse | **comunidade** (`maria`) | Detalhe confidencial oculto, pergunta-chave, contador de tentativas | `/itens/31` |
-| 2 | US05 — Termo + **e-mail** | **operador** (`operador`) | Nova entrega, documento, código por e-mail (mostrar a caixa de entrada) e termo em PDF | `/painel/entregas/nova?item=33` |
-| 3 | US09 — Match + **e-mail/push** | **Arthur** | Correspondência automática com % e motivos; e-mail/notificação recebidos | `/painel/matches` |
-| 4 | US08 — Caducidade | **operador** | Filtros do painel e exportação CSV; workflow diário no GitHub Actions | `/painel/descarte` |
-| 5 | US07 — Inventário | **operador** | Busca por código ESQ-XXXXX, máquina de estados e etiqueta imprimível | `/painel/operador` |
-| 6 | US10 — Localidade | anônimo | Busca por "biblioteca" (ignora acentos) e filtro por raio | `/itens` |
-| 7 | US12 / US11 — IA e Mobile | **Arthur** | Modo mobile (DevTools), "Tirar foto agora" e "✨ Preencher campos com IA pela foto" | `/painel/itens/novo` |
-| 8 | Administração | **admin** | Logs/auditoria e painel de IA | `/painel/admin/logs`, `/painel/admin/ia` |
-
-> **Antes da apresentação, teste a US05.** Ela **converte o item #33 em Entregue**, então só funciona uma vez. Ou teste com outro item e deixe o #33 para a apresentação, ou faça a demo com o item que já tiver usado.
+| 1 | US12 / US11 — IA e Mobile | **Arthur** (`rabeloarthur13@gmail.com`) | Modo mobile (DevTools), "Tirar foto agora" e "✨ Preencher campos com IA pela foto" — cadastrar ao vivo um item encontrado com detalhe oculto e pergunta-chave | `/painel/itens/novo` |
+| 2 | US09 — Match + **e-mail/push** | **Samara** (`samarafeitosa3632@gmail.com`) + **Arthur** | Samara cadastra ao vivo o item perdido parecido -> e-mail/push chega para quem perdeu e apenas quem perdeu confirma a correspondência | `/painel/itens/novo`, `/painel/matches` |
+| 3 | US04 — Posse e Contato | **Samara** (`samarafeitosa3632@gmail.com`) | No item criado ao vivo pelo Arthur: detalhe confidencial oculto, errar 1x a pergunta-chave (contador), acertar e exibir links diretos (`mailto:` e WhatsApp `wa.me`) | `/itens/<id>` |
+| 4 | US07 — Inventário | **Kauan** (`esqueceramai@gmail.com`) | Busca por código `ESQ-XXXXX`, definição de localização física interna, máquina de estados e etiqueta imprimível | `/painel/operador` |
+| 5 | US05 — Termo + **e-mail** | **Kauan** (`esqueceramai@gmail.com`) | Nova entrega (com ou sem ponto de coleta), documento, código por e-mail ao vivo e termo de retirada em PDF | `/painel/entregas/nova` |
+| 6 | US08 — Caducidade | **Kauan** (`esqueceramai@gmail.com`) | Filtros do painel e exportação CSV; workflow diário no GitHub Actions | `/painel/descarte` |
+| 7 | US10 — Feed e Localidade | anônimo | Feed separado em **Itens perdidos** e **Itens encontrados**, busca sem acento ("biblioteca") e filtro por raio | `/itens` |
+| 8 | Administração | **Arthur** (`ADMIN`) | Logs/auditoria com **IP registrado** e filtro por IP + painel de IA | `/painel/admin/logs`, `/painel/admin/ia` |
 
 ---
 
-## 3. Roteiros prontos por história
+## 3. Roteiros prontos por história (fluxo contínuo ao vivo)
 
-### US04 — Validação de posse
+### US12 / US11 — Cadastro com IA e Mobile
 
-1. Entrar como **conta de comunidade** (`maria@ufpi.edu.br`; o item pertence ao `carlos`) e abrir **`/itens/31`** (garrafa Stanley, pergunta *"Qual é o adesivo colado na base da garrafa?"*).
+1. Em **`/painel/itens/novo`** como **Arthur**, abrir o modo mobile (DevTools).
+2. Mostrar o menu retrátil, o botão **"Tirar foto agora"** e o **"✨ Preencher campos com IA pela foto"**.
+3. Enviar a foto salva, conferir os campos preenchidos automaticamente, definir um **detalhe confidencial** + **pergunta-chave** e publicar o item como **Encontrado**.
+
+### US09 — Notificação de match
+
+1. Em **`/painel/itens/novo`** como **Samara**, cadastrar um item **Perdido** com características parecidas com o item que o Arthur acabou de publicar.
+2. Mostrar o **e-mail de match chegando ao vivo** com o botão **"Ver item e confirmar"**.
+3. Mostrar em **`/painel/matches`** as correspondências com **score e motivos**, destacando que apenas quem perdeu vê o botão de confirmar posse (quem achou pode apenas descartar).
+
+> O e-mail só é disparado quando o score cruza `MATCH_NOTIFY_THRESHOLD` (padrão **75**). Para garantir o disparo ao vivo, use título/categoria/cor bem parecidos.
+
+### US04 — Validação de posse e contato direto
+
+1. Logado como **Samara**, abrir o item **Encontrado** criado pelo Arthur no Passo 1.
 2. Mostrar que o **detalhe confidencial** não aparece publicamente.
 3. Errar a pergunta de propósito para exibir **"Restam 2 tentativa(s)"**.
-4. Acertar a resposta e mostrar o item passando a **Reservado**.
+4. Acertar a resposta, mostrar o item passando a **Reservado** e destacar os links clicáveis de **E-mail (`mailto:`)** e **WhatsApp (`wa.me`)** do responsável.
 
-> ⚠️ A resposta do **#31** (e do **#25** — carregador, *"Qual personagem do protetor de cabo?"*) foi definida por quem cadastrou e **não é recuperável** (fica só como hash). **Confirme antes** ou **redefina a pergunta** (seção 4). Se preferir ensaiar sem gastar as tentativas de `maria`, use `joao`/`lucas` (também comunidade).
+> Se quiser ensaiar antes sem gastar tentativas da **Samara**, use a conta **Cauã Martins** (`martincaua443@gmail.com`).
 
-> 💡 **A conta `ana` não serve** para isso: ela é dona do item #25 e o sistema recusa ("Você registrou este item").
+### US07 — Inventário do posto
+
+1. Em **`/painel/operador`** como **Kauan Francisco** (`esqueceramai@gmail.com`), buscar pelo **código físico (ESQ-XXXXX)** do item criado.
+2. Mostrar que a localização física é exclusiva de atendentes e avançar a máquina de estados.
+3. Abrir a **etiqueta imprimível** do item (`/painel/itens/<id>/etiqueta`).
 
 ### US05 — Termo de retirada (com e-mail real)
 
-1. Entrar como **`operador`** e abrir **`/painel/entregas/nova?item=33`**.
+1. Como **Kauan Francisco** (`OPERATOR_POST`), clicar em **"Registrar entrega (CPF e documento)"** no próprio item (ou abrir **`/painel/entregas/nova`** — funciona tanto com ponto de coleta quanto sem ponto).
 2. Anexar o **documento** (JPG/PNG/WebP/**PDF**, até 5 MB) — mostrar a prévia.
-3. Informar o **e-mail de uma caixa que você controla** (o do Arthur/Cauã ou o de um voluntário na sala). *O código vai para esse e-mail.*
+3. Informar o **e-mail de uma caixa que você controla** (ex.: `rabeloarthur13@gmail.com` ou de um voluntário na sala). *O código vai para esse e-mail.*
 4. Mostrar a tela de confirmação e, em seguida, **abrir a caixa de entrada e exibir o e-mail com o código**.
 5. Digitar o código e abrir o **termo em PDF** (logomarca, CPF mascarado, código de integridade).
 6. Reforçar: o CPF completo **não** é armazenado; só a máscara e o HMAC.
 
 > O envio real por SMTP já está confirmado em produção (entregas anteriores registraram `(smtp)` e foram concluídas com o código recebido por e-mail).
 
-### US09 — Notificação de match
-
-1. Entrar como **Arthur** e abrir **`/painel/matches`**.
-2. Mostrar as correspondências com **score e motivos** (ex.: #32 × #44, garrafa/copo Stanley, 72%).
-3. Se quiser mostrar o **e-mail de match ao vivo**, cadastre um item **perdido** com as mesmas características de um item **encontrado de outra pessoa** — o e-mail chega na sua caixa. (Itens perdidos da sua conta: #29 e #30.)
-
-> O e-mail só é disparado quando o score cruza `MATCH_NOTIFY_THRESHOLD` (padrão **75**). Para garantir o disparo, use um título/descrição muito parecidos.
-
 ### US08 — Caducidade e descarte
 
-1. Entrar como **`operador`** e abrir **`/painel/descarte`**.
+1. Entrar como **Kauan Francisco** (ou **Arthur**) e abrir **`/painel/descarte`**.
 2. Mostrar os filtros e baixar o **CSV**.
 3. Explicar a rotina diária (`application.jobs.stale_items`, workflow do GitHub Actions) e o critério dos 90 dias.
 
-### US07 — Inventário do posto
+### US10 — Feed separado, localidade e proximidade
 
-1. Em **`/painel/operador`**, buscar pelo **código físico (ESQ-XXXXX)**.
-2. Mostrar que a localização física é exclusiva de atendentes e a máquina de estados.
-3. Abrir a **etiqueta imprimível** de um item em ponto (ex.: `/painel/itens/33/etiqueta`).
-
-### US10 — Localidade e proximidade
-
-1. Em **`/itens`** (sem login), buscar **"biblioteca"** e mostrar que ignora acentos.
-2. Aplicar o filtro por **raio de proximidade** a partir de um ponto do campus.
-
-### US12 / US11 — IA e mobile
-
-1. Em **`/painel/itens/novo`** como **Arthur**, abrir o modo mobile (DevTools).
-2. Mostrar o menu retrátil, o botão **"Tirar foto agora"** e o **"✨ Preencher campos com IA pela foto"**.
-3. Enviar a foto salva e mostrar os campos preenchidos automaticamente.
+1. Em **`/itens`** (sem login), mostrar a separação visual entre **Itens perdidos** e **Itens encontrados** e as abas **Todos / Perdidos / Encontrados**.
+2. Buscar **"biblioteca"** e mostrar que ignora acentos.
+3. Aplicar o filtro por **raio de proximidade** a partir de um ponto do campus.
 
 ### Administração
 
-1. Entrar como **`admin`** e abrir **`/painel/admin/logs`** (filtros da auditoria global).
+1. Logado como **Arthur** (`ADMIN`), abrir **`/painel/admin/logs`** (filtros da auditoria global, incluindo **IP registrado** e busca por IP).
 2. Abrir **`/painel/admin/ia`** (status da chave Gemini e diagnóstico).
 
 ---
@@ -134,7 +130,7 @@ O dono do item (ou um **admin**) pode editar em `/painel/itens/<id>/editar`:
 - **Definir uma nova**: preencher **Pergunta** (mín. 10 caracteres) e **Resposta esperada** e salvar.
 - **Remover**: marcar **"Remover a pergunta-chave deste registro"** e salvar — **não** preencha a resposta nesse caso.
 
-> O item #31 (garrafa Stanley) é do `carlos`; o **admin** (`marcos`) também pode editar. O item #25 (carregador) é da `ana` e pode ser usado como alternativa. Pergunta e resposta precisam ser informadas **juntas** ao criar/alterar.
+> Qualquer item criado por um usuário pode ter sua pergunta-chave editada pelo próprio dono (ou por um **admin**). Pergunta e resposta precisam ser informadas **juntas** ao criar/alterar.
 
 ### (c) Precisa de um item em ponto para a entrega?
 
