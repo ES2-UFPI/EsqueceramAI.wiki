@@ -44,12 +44,12 @@ Checklist para apresentar o protótipo ao vivo em **24/11/2026**, utilizando as 
 
 | # | História | Conta | O que mostrar | Caminho |
 | :-- | :--- | :--- | :--- | :--- |
-| 1 | US12 / US11 — IA e Mobile | **Arthur** (`rabeloarthur13@gmail.com`) | Modo mobile (DevTools), "Tirar foto agora" e "✨ Preencher campos com IA pela foto" — cadastrar ao vivo um item encontrado com detalhe oculto e pergunta-chave | `/painel/itens/novo` |
-| 2 | US09 — Match + **e-mail/push** | **Samara** (`samarafeitosa3632@gmail.com`) + **Arthur** | Samara cadastra ao vivo o item perdido parecido -> e-mail/push chega para quem perdeu e apenas quem perdeu confirma a correspondência | `/painel/itens/novo`, `/painel/matches` |
+| 1 | US12 / US11 — IA e Mobile | **Arthur** (`rabeloarthur13@gmail.com`) | Modo mobile (DevTools), "Tirar foto agora", "✨ Preencher campos com IA pela foto", formulário enxuto (local ou coordenadas), ponto de coleta + orientação apenas para encontrados e bloqueio de duplo clique com spinner | `/painel/itens/novo` |
+| 2 | US09 — Match + **e-mail/push** + Chat | **Samara** (`samarafeitosa3632@gmail.com`) + **Arthur** | Samara cadastra item perdido parecido -> e-mail chega para quem perdeu; fotos lado a lado; apenas quem perdeu confirma; após confirmar, libera **chat rápido** (com notificação + e-mail só quando o outro não está lendo na hora) e unicidade entre os itens | `/painel/itens/novo`, `/painel/matches` |
 | 3 | US04 — Posse e Contato | **Samara** (`samarafeitosa3632@gmail.com`) | No item criado ao vivo pelo Arthur: detalhe confidencial oculto, errar 1x a pergunta-chave (contador), acertar e exibir links diretos (`mailto:` e WhatsApp `wa.me`) | `/itens/<id>` |
-| 4 | US07 — Inventário | **Kauan** (`esqueceramai@gmail.com`) | Busca por código `ESQ-XXXXX`, definição de localização física interna, máquina de estados e etiqueta imprimível | `/painel/operador` |
-| 5 | US05 — Termo + **e-mail** | **Kauan** (`esqueceramai@gmail.com`) | Nova entrega (com ou sem ponto de coleta), documento, código por e-mail ao vivo e termo de retirada em PDF | `/painel/entregas/nova` |
-| 6 | US08 — Caducidade | **Kauan** (`esqueceramai@gmail.com`) | Filtros do painel e exportação CSV; workflow diário no GitHub Actions | `/painel/descarte` |
+| 4 | US07 — Inventário | **Kauan** (`esqueceramai@gmail.com`) | Busca por código `ESQ-XXXXX`, definição de localização física interna (sincronizada no match confirmado), máquina de estados e etiqueta imprimível | `/painel/operador` |
+| 5 | US05 — Termo + **e-mail** | **Kauan** (`esqueceramai@gmail.com`) | Nova entrega com **associação automática do operador** (sem pedir matrícula manual, com ou sem ponto de coleta), documento, código por e-mail ao vivo e termo em PDF | `/painel/entregas/nova` |
+| 6 | US08 — Caducidade | **Kauan** (`esqueceramai@gmail.com`) | Filtros do painel (30 dias em produção) e exportação CSV; workflow diário no GitHub Actions | `/painel/descarte` |
 | 7 | US10 — Feed e Localidade | anônimo | Feed separado em **Itens perdidos** e **Itens encontrados**, busca sem acento ("biblioteca") e filtro por raio | `/itens` |
 | 8 | Administração | **Arthur** (`ADMIN`) | Logs/auditoria com **IP registrado** e filtro por IP + painel de IA | `/painel/admin/logs`, `/painel/admin/ia` |
 
